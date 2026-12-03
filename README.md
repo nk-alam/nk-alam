@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://nkalam.vercel.app">
-  <img src="./assets/hero-banner.svg" alt="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer" />
+  <img src="https://raw.githubusercontent.com/nk-alam/nk-alam/main/assets/hero-banner.svg" alt="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer" />
 </a>
 
 <br/><br/>
@@ -58,7 +58,7 @@
 ## Live Engineering Telemetry
 
 <div align="center">
-  <img src="./assets/github-stats.svg" alt="Live GitHub engineering snapshot and language breakdown for nk-alam" />
+  <img src="https://raw.githubusercontent.com/nk-alam/nk-alam/main/assets/github-stats.svg" alt="Live GitHub engineering snapshot and language breakdown for nk-alam" />
   <br/><br/>
   <a href="https://github.com/nk-alam">
     <img src="https://streak-stats.demolab.com/?user=nk-alam&theme=github-dark-blue&hide_border=true&background=0D1117&ring=39D353&fire=39D353&currStreakLabel=39D353&border_radius=10" alt="Nk Alam GitHub contribution streak" />
