@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="55%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0f1722"/>
+    </linearGradient>
+    <radialGradient id="glowEmerald" cx="82%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#39d353" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#39d353" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="15%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39d353"/>
+      <stop offset="50%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#bc8cff"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#30363d" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowEmerald)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glowCyan)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Top accent bar -->
+  <rect x="48" y="36" width="120" height="3" rx="1.5" fill="url(#accentLine)"/>
+
+  <!-- Availability pill -->
+  <g transform="translate(48, 56)">
+    <rect width="318" height="30" rx="15" fill="#132a1c" stroke="#2ea043" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#39d353"/>
+    <text x="32" y="19.5" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">AVAILABLE FOR SELECT PROJECTS &amp; ROLES</text>
+  </g>
+
+  <!-- Main Name & Role -->
+  <text x="48" y="142" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">Nk Alam</text>
+  <text x="48" y="180" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Full-Stack, Mobile &amp; Cloud-Native Systems Engineer</text>
+  <text x="48" y="214" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">Architecting production SaaS platforms, cross-platform apps &amp; scalable APIs @ ProCody Studios</text>
+
+  <!-- Bottom capability pills -->
+  <g transform="translate(48, 246)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">
+    <rect x="0" y="0" width="142" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="16" y="20.5" fill="#e6edf3">TypeScript / Next</text>
+
+    <rect x="154" y="0" width="136" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="170" y="20.5" fill="#e6edf3">Node.js / FastAPI</text>
+
+    <rect x="302" y="0" width="146" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="318" y="20.5" fill="#e6edf3">Flutter / Kotlin</text>
+
+    <rect x="460" y="0" width="154" height="32" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="476" y="20.5" fill="#e6edf3">Docker · K8s · AWS</text>
+  </g>
+
+  <!-- Right-side decorative code terminal card -->
+  <g transform="translate(790, 52)">
+    <rect width="362" height="218" rx="12" fill="#0d1117" fill-opacity="0.92" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="20" cy="18" r="5" fill="#ff5f56"/>
+    <circle cx="38" cy="18" r="5" fill="#ffbd2e"/>
+    <circle cx="56" cy="18" r="5" fill="#27c93f"/>
+    <text x="278" y="22" fill="#7d8590" font-family="ui-monospace, monospace" font-size="11">profile.ts</text>
+    <line x1="0" y1="34" x2="362" y2="34" stroke="#21262d" stroke-width="1"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+      <text x="18" y="60" fill="#ff7b72">export const</text>
+      <text x="112" y="60" fill="#79c0ff">engineer</text>
+      <text x="180" y="60" fill="#e6edf3">= {</text>
+      <text x="32" y="84" fill="#7ee787">handle:</text>
+      <text x="102" y="84" fill="#a5d6ff">"@nk-alam"</text>
+      <text x="180" y="84" fill="#e6edf3">,</text>
+      <text x="32" y="108" fill="#7ee787">studio:</text>
+      <text x="102" y="108" fill="#a5d6ff">"ProCody Studios"</text>
+      <text x="234" y="108" fill="#e6edf3">,</text>
+      <text x="32" y="132" fill="#7ee787">focus:</text>
+      <text x="94" y="132" fill="#a5d6ff">"Web · Mobile · Cloud"</text>
+      <text x="252" y="132" fill="#e6edf3">,</text>
+      <text x="32" y="156" fill="#7ee787">ship:</text>
+      <text x="86" y="156" fill="#d2a8ff">() =&gt; "Production Ready"</text>
+      <text x="18" y="180" fill="#e6edf3">};</text>
+      <text x="18" y="202" fill="#39d353">// nkalam.vercel.app</text>
+    </g>
+  </g>
+</svg>
