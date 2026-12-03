@@ -1,13 +1,13 @@
 <div align="center">
 
 <a href="https://nkalam.vercel.app">
-  <img src="assets/hero-banner.svg" width="100%" alt="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer" />
+  <img src="./assets/hero-banner.svg" alt="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer" />
 </a>
 
 <br/><br/>
 
 <a href="https://nkalam.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=640&lines=Shipping+Production+SaaS%2C+APIs+%26+Mobile+Apps+%40+ProCody+Studios;TypeScript+%C2%B7+Next.js+%C2%B7+Node.js+%C2%B7+FastAPI+%C2%B7+PostgreSQL;React+Native+%C2%B7+Flutter+%C2%B7+Kotlin+Android+%C2%B7+Docker+%26+Kubernetes;Open+for+Select+Client+Projects+%26+Senior+Engineering+Roles" alt="Dynamic engineering highlights" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=580&lines=Full-Stack+Engineer+%40+ProCody+Studios;TypeScript+%C2%B7+Next.js+%C2%B7+Node.js+%C2%B7+FastAPI;React+Native+%C2%B7+Flutter+%C2%B7+Kotlin+Android;Docker+%C2%B7+Kubernetes+%C2%B7+AWS+%C2%B7+PostgreSQL" alt="Dynamic engineering highlights" />
 </a>
 
 <br/>
@@ -58,7 +58,7 @@
 ## Live Engineering Telemetry
 
 <div align="center">
-  <img src="assets/github-stats.svg" width="100%" alt="Live GitHub engineering snapshot and language breakdown for nk-alam" />
+  <img src="./assets/github-stats.svg" alt="Live GitHub engineering snapshot and language breakdown for nk-alam" />
   <br/><br/>
   <a href="https://github.com/nk-alam">
     <img src="https://streak-stats.demolab.com/?user=nk-alam&theme=github-dark-blue&hide_border=true&background=0D1117&ring=39D353&fire=39D353&currStreakLabel=39D353&border_radius=10" alt="Nk Alam GitHub contribution streak" />

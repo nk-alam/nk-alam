@@ -90,7 +90,7 @@ async function main() {
 
   const updatedDate = new Date().toISOString().slice(0, 10);
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="100%" role="img" aria-label="Live GitHub engineering statistics for ${esc(USERNAME)}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Live GitHub engineering statistics for ${esc(USERNAME)}">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0d1117"/>
