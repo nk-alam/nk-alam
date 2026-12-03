@@ -1,0 +1,205 @@
+/* Design Tokens — GitHub-inspired adaptive light/dark palette */
+:root {
+  /* Light theme tokens */
+  --bg-canvas-light: #f6f8fa;
+  --bg-surface-light: #ffffff;
+  --bg-surface-elevated-light: #f0f3f6;
+  --bg-surface-inset-light: #eaeef2;
+  --bg-overlay-light: rgb(255 255 255 / 0.86);
+
+  --text-primary-light: #1f2328;
+  --text-secondary-light: #59636e;
+  --text-muted-light: #6e7781;
+  --text-on-accent-light: #ffffff;
+
+  --border-default-light: #d1d9e0;
+  --border-muted-light: #e5eaef;
+  --border-strong-light: #8c959f;
+
+  --accent-primary-light: #0969da;
+  --accent-primary-hover-light: #0550ae;
+  --accent-emerald-light: #1a7f37;
+  --accent-emerald-soft-light: #dafbe1;
+  --accent-violet-light: #8250df;
+  --accent-violet-soft-light: #fbefff;
+  --accent-amber-light: #9a6700;
+  --accent-amber-soft-light: #fff8c5;
+  --accent-danger-light: #cf222e;
+
+  --heat-0-light: #ebedf0;
+  --heat-1-light: #9be9a8;
+  --heat-2-light: #40c463;
+  --heat-3-light: #30a14e;
+  --heat-4-light: #216e39;
+
+  --shadow-sm-light: 0 1px 2px rgb(31 35 40 / 0.06);
+  --shadow-md-light: 0 6px 18px rgb(31 35 40 / 0.08);
+  --shadow-lg-light: 0 18px 48px rgb(31 35 40 / 0.16);
+
+  /* Dark theme tokens */
+  --bg-canvas-dark: #0d1117;
+  --bg-surface-dark: #161b22;
+  --bg-surface-elevated-dark: #1c222b;
+  --bg-surface-inset-dark: #090d13;
+  --bg-overlay-dark: rgb(22 27 34 / 0.85);
+
+  --text-primary-dark: #e6edf3;
+  --text-secondary-dark: #9198a1;
+  --text-muted-dark: #7d8590;
+  --text-on-accent-dark: #04130a;
+
+  --border-default-dark: #30363d;
+  --border-muted-dark: #21262d;
+  --border-strong-dark: #6e7681;
+
+  --accent-primary-dark: #58a6ff;
+  --accent-primary-hover-dark: #79c0ff;
+  --accent-emerald-dark: #3fb950;
+  --accent-emerald-soft-dark: rgb(46 160 67 / 0.18);
+  --accent-violet-dark: #bc8cff;
+  --accent-violet-soft-dark: rgb(163 113 247 / 0.18);
+  --accent-amber-dark: #d29922;
+  --accent-amber-soft-dark: rgb(187 128 9 / 0.18);
+  --accent-danger-dark: #f85149;
+
+  --heat-0-dark: #161b22;
+  --heat-1-dark: #0e4429;
+  --heat-2-dark: #006d32;
+  --heat-3-dark: #26a641;
+  --heat-4-dark: #39d353;
+
+  --shadow-sm-dark: 0 1px 2px rgb(1 4 9 / 0.45);
+  --shadow-md-dark: 0 8px 24px rgb(1 4 9 / 0.55);
+  --shadow-lg-dark: 0 24px 64px rgb(1 4 9 / 0.78);
+
+  /* Fallback defaults (Light) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-surface-elevated: var(--bg-surface-elevated-light);
+  --bg-surface-inset: var(--bg-surface-inset-light);
+  --bg-overlay: var(--bg-overlay-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --text-on-accent: var(--text-on-accent-light);
+  --border-default: var(--border-default-light);
+  --border-muted: var(--border-muted-light);
+  --border-strong: var(--border-strong-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-hover: var(--accent-primary-hover-light);
+  --accent-emerald: var(--accent-emerald-light);
+  --accent-emerald-soft: var(--accent-emerald-soft-light);
+  --accent-violet: var(--accent-violet-light);
+  --accent-violet-soft: var(--accent-violet-soft-light);
+  --accent-amber: var(--accent-amber-light);
+  --accent-amber-soft: var(--accent-amber-soft-light);
+  --accent-danger: var(--accent-danger-light);
+  --heat-0: var(--heat-0-light);
+  --heat-1: var(--heat-1-light);
+  --heat-2: var(--heat-2-light);
+  --heat-3: var(--heat-3-light);
+  --heat-4: var(--heat-4-light);
+  --shadow-sm: var(--shadow-sm-light);
+  --shadow-md: var(--shadow-md-light);
+  --shadow-lg: var(--shadow-lg-light);
+
+  /* Mandatory fallback for browsers without light-dark() */
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-surface-elevated: var(--bg-surface-elevated-dark);
+    --bg-surface-inset: var(--bg-surface-inset-dark);
+    --bg-overlay: var(--bg-overlay-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-on-accent: var(--text-on-accent-dark);
+    --border-default: var(--border-default-dark);
+    --border-muted: var(--border-muted-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-hover: var(--accent-primary-hover-dark);
+    --accent-emerald: var(--accent-emerald-dark);
+    --accent-emerald-soft: var(--accent-emerald-soft-dark);
+    --accent-violet: var(--accent-violet-dark);
+    --accent-violet-soft: var(--accent-violet-soft-dark);
+    --accent-amber: var(--accent-amber-dark);
+    --accent-amber-soft: var(--accent-amber-soft-dark);
+    --accent-danger: var(--accent-danger-dark);
+    --heat-0: var(--heat-0-dark);
+    --heat-1: var(--heat-1-dark);
+    --heat-2: var(--heat-2-dark);
+    --heat-3: var(--heat-3-dark);
+    --heat-4: var(--heat-4-dark);
+    --shadow-sm: var(--shadow-sm-dark);
+    --shadow-md: var(--shadow-md-dark);
+    --shadow-lg: var(--shadow-lg-dark);
+  }
+
+  /* Modern light-dark() resolution */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-surface-elevated: light-dark(var(--bg-surface-elevated-light), var(--bg-surface-elevated-dark));
+    --bg-surface-inset: light-dark(var(--bg-surface-inset-light), var(--bg-surface-inset-dark));
+    --bg-overlay: light-dark(var(--bg-overlay-light), var(--bg-overlay-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --text-on-accent: light-dark(var(--text-on-accent-light), var(--text-on-accent-dark));
+    --border-default: light-dark(var(--border-default-light), var(--border-default-dark));
+    --border-muted: light-dark(var(--border-muted-light), var(--border-muted-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-primary-hover: light-dark(var(--accent-primary-hover-light), var(--accent-primary-hover-dark));
+    --accent-emerald: light-dark(var(--accent-emerald-light), var(--accent-emerald-dark));
+    --accent-emerald-soft: light-dark(var(--accent-emerald-soft-light), var(--accent-emerald-soft-dark));
+    --accent-violet: light-dark(var(--accent-violet-light), var(--accent-violet-dark));
+    --accent-violet-soft: light-dark(var(--accent-violet-soft-light), var(--accent-violet-soft-dark));
+    --accent-amber: light-dark(var(--accent-amber-light), var(--accent-amber-dark));
+    --accent-amber-soft: light-dark(var(--accent-amber-soft-light), var(--accent-amber-soft-dark));
+    --accent-danger: light-dark(var(--accent-danger-light), var(--accent-danger-dark));
+    --heat-0: light-dark(var(--heat-0-light), var(--heat-0-dark));
+    --heat-1: light-dark(var(--heat-1-light), var(--heat-1-dark));
+    --heat-2: light-dark(var(--heat-2-light), var(--heat-2-dark));
+    --heat-3: light-dark(var(--heat-3-light), var(--heat-3-dark));
+    --heat-4: light-dark(var(--heat-4-light), var(--heat-4-dark));
+    --shadow-sm: light-dark(var(--shadow-sm-light), var(--shadow-sm-dark));
+    --shadow-md: light-dark(var(--shadow-md-light), var(--shadow-md-dark));
+    --shadow-lg: light-dark(var(--shadow-lg-light), var(--shadow-lg-dark));
+  }
+
+  /* Typography & Layout */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-pill: 9999px;
+
+  --container-max: 80rem;
+  --sidebar-width: 19.5rem;
+  --header-height: 4rem;
+
+  color-scheme: light dark;
+  accent-color: var(--accent-emerald);
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+}
+
+/* Reflect meta[name="color-scheme"] override back into CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
