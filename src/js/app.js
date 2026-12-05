@@ -1,4 +1,4 @@
-// Main Application Controller — Real GitHub Profile Explorer for nk-alam
+// Main Portfolio & Live GitHub Explorer Controller
 import {
   fetchUserProfile,
   fetchUserSocialAccounts,
@@ -6,6 +6,7 @@ import {
   fetchUserEvents,
   fetchProfileReadme,
   fetchRepoCommits,
+  fetchContributions,
   rateLimitState,
   onRateLimitChange,
 } from './github-api.js';
@@ -25,10 +26,44 @@ import { createRepoModal } from './components/repo-modal.js';
 import { createConnectionsModal, createSettingsModal } from './components/profile-modal.js';
 import { createCommandPalette } from './components/command-palette.js';
 import { initAmbientCanvas } from './components/ambient-canvas.js';
+import { initPortfolioAnimations, refreshScrollAnimations, scrollToSection } from './animations.js';
 
 const DEFAULT_USER = 'nk-alam';
 
-const NK_ALAM_PINNED = ['advanced-portfolio', 'Inputy', 'nk-alam', 'waste', 'QBrain-v3', 'Installer'];
+const CASE_STUDIES = [
+  {
+    repo: 'Inputy',
+    badge: 'npm Package',
+    title: 'Inputy — Accessible React Inputs',
+    summary: 'Lightweight, zero-bloat React input component with built-in formatters, strict TypeScript types, and WCAG-conscious UX.',
+    liveUrl: 'https://www.npmjs.com/package/inputy',
+    liveLabel: 'View on npm',
+  },
+  {
+    repo: 'waste',
+    badge: 'Full-Stack Suite',
+    title: 'Smart Waste Management Platform',
+    summary: 'End-to-end environmental operations suite spanning a Next.js dashboard, Node.js REST API (waste-api), and docs portal.',
+    liveUrl: 'https://waste-bwu.vercel.app',
+    liveLabel: 'Live App',
+  },
+  {
+    repo: 'advanced-portfolio',
+    badge: 'Web Experience',
+    title: 'Advanced Developer Portfolio',
+    summary: 'Interactive personal showcase engineered with TypeScript and Next.js for Core Web Vitals and responsive storytelling.',
+    liveUrl: 'https://nkalam.vercel.app',
+    liveLabel: 'Visit Live',
+  },
+  {
+    repo: 'nanimade-complete-suite',
+    badge: 'E-Commerce',
+    title: 'Nanimade WooCommerce Suite',
+    summary: 'Custom commerce suite featuring bespoke Elementor addons, mobile bottom navigation plugin, and child theme architecture.',
+    liveUrl: null,
+    liveLabel: null,
+  },
+];
 
 const NK_ALAM_TECH_STACK = [
   { name: 'TypeScript', cat: 'Languages' },
@@ -36,6 +71,7 @@ const NK_ALAM_TECH_STACK = [
   { name: 'Python', cat: 'Languages' },
   { name: 'Kotlin', cat: 'Languages' },
   { name: 'Java', cat: 'Languages' },
+  { name: 'PHP', cat: 'Languages' },
   { name: 'C', cat: 'Languages' },
   { name: 'React', cat: 'Frontend' },
   { name: 'Next.js', cat: 'Frontend' },
@@ -67,30 +103,19 @@ const NK_ALAM_TECH_STACK = [
   { name: 'Figma', cat: 'Tools' },
 ];
 
-const NK_ALAM_LINKS = [
-  { label: 'Portfolio', url: 'https://nkalam.vercel.app' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nk-alam/' },
-  { label: 'Stack Overflow', url: 'https://stackoverflow.com/users/28482885/nk-alam' },
-  { label: 'HackerRank', url: 'https://www.hackerrank.com/palanceroot' },
-  { label: 'Instagram', url: 'https://www.instagram.com/itz.rahul.d3v' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@nk_alam' },
-  { label: 'Email', url: 'mailto:nkalam.ind@gmail.com' },
-];
-
 const HERO_PHRASES = [
-  'Full-Stack Developer @ ProCody Studios',
-  'Microservices with Node.js, TypeScript & Docker',
-  'Cross-Platform Mobile Builder (React Native, Flutter, Kotlin)',
-  'Cloud-Native Infrastructure with Kubernetes & AWS',
+  'Full-Stack Engineer @ ProCody Studios',
+  'TypeScript · Next.js · Node.js · FastAPI',
+  'React Native · Flutter · Kotlin Android',
+  'Docker · Kubernetes · AWS · PostgreSQL',
 ];
 
-/* Application State */
 const state = {
   username: new URLSearchParams(location.search).get('user') || DEFAULT_USER,
   user: null,
-  socials: [],
   repos: [],
   events: [],
+  contribTotal: null,
   readmeText: '',
   activeTab: 'overview',
   repoFilters: {
@@ -104,7 +129,7 @@ const state = {
   readmeRawMode: false,
 };
 
-/* Theme Override Controller (per modern-web-guidance dark-mode-toggle) */
+/* Theme Override Controller */
 const themeMeta = document.querySelector('meta[name="color-scheme"]');
 const themeBtn = document.getElementById('theme-toggle');
 const systemDarkMql = window.matchMedia('(prefers-color-scheme: dark)');
@@ -152,7 +177,7 @@ systemDarkMql.addEventListener('change', syncThemeButton);
 themeBtn?.addEventListener('click', toggleColorScheme);
 syncThemeButton();
 
-/* Accessible Tablist Controller (single row + scroll fade fallback + beforematch) */
+/* Accessible Tablist Controller */
 const tablist = document.getElementById('profile-tablist');
 const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
 const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
@@ -178,12 +203,12 @@ function activateTab(tabId, { focusTab = false } = {}) {
       panel.removeAttribute('tabindex');
     }
   }
+  refreshScrollAnimations();
 }
 
 tablist.addEventListener('click', (e) => {
   const btn = e.target.closest('[role="tab"]');
-  if (!btn) return;
-  activateTab(btn.dataset.tab);
+  if (btn) activateTab(btn.dataset.tab);
 });
 
 tablist.addEventListener('keydown', (e) => {
@@ -201,13 +226,9 @@ tablist.addEventListener('keydown', (e) => {
 });
 
 for (const panel of panels) {
-  panel.addEventListener('beforematch', () => {
-    const tabId = panel.id.replace('panel-', '');
-    activateTab(tabId);
-  });
+  panel.addEventListener('beforematch', () => activateTab(panel.id.replace('panel-', '')));
 }
 
-// Fallback scroll fade hints when scroll-driven animations are unavailable
 if (!CSS.supports('animation-timeline', 'scroll()')) {
   const firstTab = tabs[0];
   const lastTab = tabs[tabs.length - 1];
@@ -228,7 +249,7 @@ if (!CSS.supports('animation-timeline', 'scroll()')) {
   }
 }
 
-/* Initialize Modals, Heatmap & Canvas */
+/* Modals, Heatmap & Canvas */
 const repoModal = createRepoModal();
 const connectionsModal = createConnectionsModal({
   onInspectUser: (username) => loadProfile(username),
@@ -238,7 +259,10 @@ const settingsModal = createSettingsModal({
 });
 const commandPalette = createCommandPalette({
   getRepos: () => state.repos,
-  onSelectTab: (tabId) => activateTab(tabId),
+  onSelectTab: (tabId) => {
+    activateTab(tabId);
+    scrollToSection('#github-live');
+  },
   onOpenRepo: (repo) => repoModal.open(state.username, repo.name, repo),
   onInspectUser: (username) => loadProfile(username),
   onToggleTheme: toggleColorScheme,
@@ -248,247 +272,30 @@ const commandPalette = createCommandPalette({
 const heatmapSection = createHeatmapSection();
 initAmbientCanvas(document.getElementById('ambient-canvas'));
 
-/* Global Keyboard Shortcuts (Ctrl+K / Cmd+K) */
+/* Global Shortcuts & Header Buttons */
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     commandPalette.open();
   }
 });
-
 document.getElementById('cmd-trigger')?.addEventListener('click', () => commandPalette.open());
 document.getElementById('settings-btn')?.addEventListener('click', () => settingsModal.open());
 document.getElementById('refresh-btn')?.addEventListener('click', () => {
   showToast(`Refreshing @${state.username} from GitHub…`);
   loadProfile(state.username, { forceRefresh: true });
 });
-
-/* Rate-limit status badge */
-const quotaPill = document.getElementById('quota-pill');
-onRateLimitChange((rl) => {
-  if (!quotaPill) return;
-  if (rl.remaining !== null) {
-    quotaPill.textContent = `API ${rl.remaining}/${rl.limit}`;
-    quotaPill.title = rl.fromCache ? 'Served from cache · Click for API settings' : 'Live GitHub API quota';
-  }
+document.getElementById('copy-email-btn')?.addEventListener('click', () => {
+  copyToClipboard('nkalam.ind@gmail.com', 'Copied nkalam.ind@gmail.com');
 });
 
-/* Sidebar Renderer */
-function renderSidebar() {
-  const sidebar = document.getElementById('profile-sidebar');
-  const u = state.user;
-  if (!u) return;
+const quotaPill = document.getElementById('quota-pill');
+onRateLimitChange((rl) => {
+  if (!quotaPill || rl.remaining === null) return;
+  quotaPill.textContent = `API ${rl.remaining}/${rl.limit}`;
+});
 
-  const isDefault = u.login.toLowerCase() === DEFAULT_USER;
-  const joinedYear = new Date(u.created_at).getFullYear();
-
-  const socialButtons = [];
-  const seenUrls = new Set();
-
-  for (const s of state.socials || []) {
-    if (s.url && !seenUrls.has(s.url)) {
-      seenUrls.add(s.url);
-      socialButtons.push(
-        el(
-          'a',
-          { class: 'social-chip', href: s.url, target: '_blank', rel: 'noopener noreferrer' },
-          s.provider ? s.provider.charAt(0).toUpperCase() + s.provider.slice(1) : 'Link',
-        ),
-      );
-    }
-  }
-
-  if (isDefault) {
-    for (const link of NK_ALAM_LINKS) {
-      if (!seenUrls.has(link.url)) {
-        seenUrls.add(link.url);
-        const isMail = link.url.startsWith('mailto:');
-        socialButtons.push(
-          el(
-            'a',
-            {
-              class: 'social-chip',
-              href: link.url,
-              target: isMail ? null : '_blank',
-              rel: isMail ? null : 'noopener noreferrer',
-            },
-            link.label,
-          ),
-        );
-      }
-    }
-  }
-
-  const blogHref = u.blog ? (u.blog.startsWith('http') ? u.blog : `https://${u.blog}`) : null;
-
-  sidebar.replaceChildren(
-    el('div', { class: 'card profile-card' }, [
-      el('div', { class: 'profile-identity' }, [
-        el('div', { class: 'avatar-wrap' }, [
-          el('img', {
-            class: 'avatar-img',
-            src: u.avatar_url,
-            alt: `${u.name || u.login} GitHub avatar`,
-            width: '260',
-            height: '260',
-          }),
-        ]),
-        el('div', { class: 'profile-names' }, [
-          el('h1', { class: 'profile-name' }, u.name || u.login),
-          el('span', { class: 'profile-login' }, `@${u.login}`),
-          u.hireable ? el('span', { class: 'status-pill', style: 'margin-block-start: 0.4rem;' }, 'Open to collaborate') : null,
-        ]),
-      ]),
-      el('p', { class: 'profile-bio' }, u.bio || 'Building modern full-stack, mobile, and cloud-native software.'),
-      el('div', { class: 'profile-actions' }, [
-        el(
-          'a',
-          {
-            class: 'btn btn-primary',
-            href: u.html_url,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-          },
-          [svgIcon(ICONS.external), 'GitHub Profile'],
-        ),
-        !isDefault
-          ? el(
-              'button',
-              {
-                type: 'button',
-                class: 'btn',
-                onClick: () => loadProfile(DEFAULT_USER),
-              },
-              'Back to @nk-alam',
-            )
-          : el(
-              'button',
-              {
-                type: 'button',
-                class: 'btn',
-                onClick: () => commandPalette.open(),
-              },
-              'Inspect User',
-            ),
-      ]),
-      el('div', { class: 'follow-row' }, [
-        svgIcon(ICONS.people),
-        el(
-          'button',
-          {
-            type: 'button',
-            class: 'follow-btn',
-            onClick: () => connectionsModal.open(u.login, 'followers'),
-          },
-          [el('strong', {}, String(u.followers)), ' followers'],
-        ),
-        el('span', { 'aria-hidden': 'true' }, '·'),
-        el(
-          'button',
-          {
-            type: 'button',
-            class: 'follow-btn',
-            onClick: () => connectionsModal.open(u.login, 'following'),
-          },
-          [el('strong', {}, String(u.following)), ' following'],
-        ),
-      ]),
-      el('ul', { class: 'meta-list' }, [
-        u.company ? el('li', { class: 'meta-item' }, [svgIcon(ICONS.building), el('span', {}, u.company)]) : null,
-        u.location ? el('li', { class: 'meta-item' }, [svgIcon(ICONS.location), el('span', {}, u.location)]) : null,
-        blogHref
-          ? el('li', { class: 'meta-item' }, [
-              svgIcon(ICONS.link),
-              el('a', { href: blogHref, target: '_blank', rel: 'noopener noreferrer' }, u.blog),
-            ])
-          : null,
-        el('li', { class: 'meta-item' }, [
-          svgIcon(ICONS.clock),
-          el('span', {}, `Joined GitHub in ${joinedYear}`),
-        ]),
-      ]),
-      socialButtons.length > 0 ? el('div', { class: 'social-grid' }, socialButtons) : null,
-    ]),
-  );
-}
-
-/* Repository Card Factory */
-function createRepoCard(repo) {
-  const liveUrl = repo.homepage
-    ? repo.homepage.startsWith('http')
-      ? repo.homepage
-      : `https://${repo.homepage}`
-    : null;
-
-  return el('article', { class: 'repo-card' }, [
-    el('div', { class: 'repo-card-top' }, [
-      el(
-        'button',
-        {
-          type: 'button',
-          class: 'repo-title-btn',
-          onClick: () => repoModal.open(state.username, repo.name, repo),
-        },
-        [svgIcon(ICONS.repo), repo.name],
-      ),
-      el('span', { class: 'repo-visibility' }, repo.fork ? 'Fork' : 'Public'),
-    ]),
-    el('p', { class: 'repo-desc' }, repo.description || 'Repository source & live project files on GitHub.'),
-    Array.isArray(repo.topics) && repo.topics.length > 0
-      ? el(
-          'div',
-          { class: 'repo-topics' },
-          repo.topics.slice(0, 4).map((t) => el('span', { class: 'topic-pill' }, t)),
-        )
-      : null,
-    el('div', { class: 'repo-meta' }, [
-      repo.language
-        ? el('span', { class: 'repo-meta-item' }, [
-            el('span', { class: 'lang-dot', style: `background: ${getLangColor(repo.language)}` }),
-            repo.language,
-          ])
-        : null,
-      el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.star), String(repo.stargazers_count)]),
-      el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.fork), String(repo.forks_count)]),
-      el('span', { class: 'repo-meta-item' }, `Updated ${formatRelativeTime(repo.pushed_at || repo.updated_at)}`),
-    ]),
-    el('div', { class: 'repo-card-actions' }, [
-      el(
-        'button',
-        {
-          type: 'button',
-          class: 'btn btn-sm',
-          onClick: () => repoModal.open(state.username, repo.name, repo),
-        },
-        'Inspect Repo',
-      ),
-      liveUrl
-        ? el(
-            'a',
-            {
-              class: 'btn btn-sm',
-              href: liveUrl,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            },
-            [svgIcon(ICONS.external), 'Live Demo'],
-          )
-        : null,
-      el(
-        'a',
-        {
-          class: 'btn btn-sm',
-          href: repo.html_url,
-          target: '_blank',
-          rel: 'noopener noreferrer',
-        },
-        'GitHub',
-      ),
-    ]),
-  ]);
-}
-
-/* Typewriter controller with accessible Pause/Play button */
+/* Typewriter Ticker with WCAG Pause Control */
 let typewriterTimer = null;
 function startHeroTypewriter(textEl, toggleBtn) {
   if (typewriterTimer) clearTimeout(typewriterTimer);
@@ -499,16 +306,15 @@ function startHeroTypewriter(textEl, toggleBtn) {
   let deleting = false;
 
   textEl.textContent = HERO_PHRASES[0];
-
-  function updateToggleText() {
+  const updateLabel = () => {
     toggleBtn.textContent = paused ? 'Play' : 'Pause';
-    toggleBtn.setAttribute('aria-label', paused ? 'Play status ticker' : 'Pause status ticker');
-  }
-  updateToggleText();
+    toggleBtn.setAttribute('aria-label', paused ? 'Play role ticker' : 'Pause role ticker');
+  };
+  updateLabel();
 
   toggleBtn.onclick = () => {
     paused = !paused;
-    updateToggleText();
+    updateLabel();
     if (!paused) tick();
     else if (typewriterTimer) clearTimeout(typewriterTimer);
   };
@@ -544,95 +350,234 @@ function startHeroTypewriter(textEl, toggleBtn) {
   }
 }
 
-/* Overview Tab Renderer */
-function renderOverview() {
-  const panelInner = document.getElementById('overview-content');
+/* Render Hero KPIs & Telemetry Card */
+function renderHero() {
   const u = state.user;
   const repos = state.repos;
-  const isDefault = u.login.toLowerCase() === DEFAULT_USER;
+  if (!u) return;
 
   const nonForks = repos.filter((r) => !r.fork);
-  const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-  const totalForks = repos.reduce((s, r) => s + (r.forks_count || 0), 0);
   const liveDemos = repos.filter((r) => Boolean(r.homepage && r.homepage.startsWith('http'))).length;
+  const isDefault = u.login.toLowerCase() === DEFAULT_USER;
 
-  // Language counts across non-fork repos
+  document.getElementById('hero-kpis').replaceChildren(
+    el('div', { class: 'kpi-card' }, [
+      el('span', { class: 'kpi-label' }, ['Public Repos', svgIcon(ICONS.repo)]),
+      el('strong', { class: 'kpi-value' }, String(u.public_repos)),
+      el('span', { class: 'kpi-sub' }, `${nonForks.length} source repos`),
+    ]),
+    el('div', { class: 'kpi-card' }, [
+      el('span', { class: 'kpi-label' }, ['Contributions', svgIcon(ICONS.commit)]),
+      el('strong', { class: 'kpi-value' }, state.contribTotal !== null ? String(state.contribTotal) : '…'),
+      el('span', { class: 'kpi-sub' }, 'Past 12 months'),
+    ]),
+    el('div', { class: 'kpi-card' }, [
+      el('span', { class: 'kpi-label' }, ['Deployments', svgIcon(ICONS.external)]),
+      el('strong', { class: 'kpi-value' }, String(liveDemos)),
+      el('span', { class: 'kpi-sub' }, 'Live web & npm'),
+    ]),
+    el('div', { class: 'kpi-card' }, [
+      el('span', { class: 'kpi-label' }, ['Network', svgIcon(ICONS.people)]),
+      el('strong', { class: 'kpi-value' }, String(u.followers)),
+      el(
+        'button',
+        {
+          type: 'button',
+          class: 'follow-btn',
+          style: 'padding: 0; font-size: 0.72rem; justify-content: flex-start;',
+          onClick: () => connectionsModal.open(u.login, 'followers'),
+        },
+        `${u.followers} followers · ${u.following} following`,
+      ),
+    ]),
+  );
+
+  const tickerText = el('span', {}, isDefault ? HERO_PHRASES[0] : u.bio || `@${u.login}`);
+  const pauseBtn = el('button', { type: 'button', class: 'btn btn-sm', style: 'margin-inline-start: auto;' }, 'Pause');
+
+  const codeBlock = [
+    `export const engineer = {`,
+    `  name: "${u.name || u.login}",`,
+    `  handle: "@${u.login}",`,
+    `  studio: "${u.company || 'Independent'}",`,
+    `  location: "${u.location || 'Remote'}",`,
+    `  repos: ${u.public_repos},`,
+    `};`,
+  ].join('\n');
+
+  document.getElementById('hero-telemetry').replaceChildren(
+    el('div', { class: 'telemetry-top' }, [
+      el('img', {
+        class: 'avatar-img',
+        src: u.avatar_url,
+        alt: `${u.name || u.login} avatar`,
+        width: '68',
+        height: '68',
+      }),
+      el('div', { style: 'min-inline-size: 0; display: grid; gap: 0.15rem;' }, [
+        el('strong', { style: 'font-size: var(--text-lg);' }, u.name || u.login),
+        el('span', { style: 'font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary);' }, `@${u.login} · ${u.company || 'GitHub'}`),
+      ]),
+      isDefault ? pauseBtn : null,
+    ]),
+    el('div', { class: 'hero-typing' }, [
+      tickerText,
+      isDefault ? el('span', { class: 'typing-cursor', 'aria-hidden': 'true' }) : null,
+    ]),
+    el('pre', { class: 'telemetry-code' }, el('code', {}, codeBlock)),
+    el('div', { class: 'follow-row' }, [
+      el('a', { class: 'btn btn-sm', href: u.html_url, target: '_blank', rel: 'noopener noreferrer' }, 'GitHub'),
+      el('a', { class: 'btn btn-sm', href: 'https://www.linkedin.com/in/nk-alam/', target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'),
+      el('button', { type: 'button', class: 'btn btn-sm', onClick: () => commandPalette.open() }, 'Inspect Another @user'),
+    ]),
+  );
+
+  if (isDefault) startHeroTypewriter(tickerText, pauseBtn);
+}
+
+/* Render Selected Case Studies */
+function renderFeaturedWork() {
+  const grid = document.getElementById('featured-work-grid');
+  const repos = state.repos;
+  const isDefault = state.user?.login?.toLowerCase() === DEFAULT_USER;
+
+  const cards = (isDefault
+    ? CASE_STUDIES.map((cs) => ({
+        ...cs,
+        repoObj: repos.find((r) => r.name.toLowerCase() === cs.repo.toLowerCase()) || null,
+      }))
+    : repos
+        .filter((r) => !r.fork)
+        .slice(0, 4)
+        .map((r) => ({
+          repo: r.name,
+          badge: r.language || 'Repository',
+          title: r.name,
+          summary: r.description || 'Public repository on GitHub.',
+          liveUrl: r.homepage && r.homepage.startsWith('http') ? r.homepage : null,
+          liveLabel: 'Live Demo',
+          repoObj: r,
+        }))
+  ).map((item) => {
+    const r = item.repoObj;
+    const lang = r?.language || 'TypeScript';
+    const stars = r?.stargazers_count ?? 0;
+    const forks = r?.forks_count ?? 0;
+
+    return el('article', { class: 'bento-card case-card' }, [
+      el('div', { class: 'case-top' }, [
+        el('span', { class: 'case-badge' }, item.badge),
+        el('span', { class: 'repo-meta-item', style: 'font-size: var(--text-xs); color: var(--text-secondary);' }, [
+          el('span', { class: 'lang-dot', style: `background: ${getLangColor(lang)}` }),
+          lang,
+        ]),
+      ]),
+      el('h3', { class: 'case-title' }, item.title),
+      el('p', { class: 'case-desc' }, item.summary),
+      el('div', { class: 'repo-meta' }, [
+        el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.star), `${stars} stars`]),
+        el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.fork), `${forks} forks`]),
+        r?.pushed_at ? el('span', { class: 'repo-meta-item' }, `Updated ${formatRelativeTime(r.pushed_at)}`) : null,
+      ]),
+      el('div', { class: 'case-actions' }, [
+        el(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-primary btn-sm',
+            onClick: () => repoModal.open(state.username, item.repo, r),
+          },
+          'Inspect Source',
+        ),
+        item.liveUrl
+          ? el(
+              'a',
+              {
+                class: 'btn btn-sm',
+                href: item.liveUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              },
+              [svgIcon(ICONS.external), item.liveLabel || 'Live'],
+            )
+          : null,
+        r?.html_url
+          ? el(
+              'a',
+              {
+                class: 'btn btn-sm',
+                href: r.html_url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              },
+              'GitHub',
+            )
+          : null,
+      ]),
+    ]);
+  });
+
+  grid.replaceChildren(...cards);
+}
+
+/* Repository Card Factory */
+function createRepoCard(repo) {
+  const liveUrl = repo.homepage
+    ? repo.homepage.startsWith('http')
+      ? repo.homepage
+      : `https://${repo.homepage}`
+    : null;
+
+  return el('article', { class: 'repo-card' }, [
+    el('div', { class: 'repo-card-top' }, [
+      el(
+        'button',
+        {
+          type: 'button',
+          class: 'repo-title-btn',
+          onClick: () => repoModal.open(state.username, repo.name, repo),
+        },
+        [svgIcon(ICONS.repo), repo.name],
+      ),
+      el('span', { class: 'repo-visibility' }, repo.fork ? 'Fork' : 'Public'),
+    ]),
+    el('p', { class: 'repo-desc' }, repo.description || 'Repository source & live project files on GitHub.'),
+    el('div', { class: 'repo-meta' }, [
+      repo.language
+        ? el('span', { class: 'repo-meta-item' }, [
+            el('span', { class: 'lang-dot', style: `background: ${getLangColor(repo.language)}` }),
+            repo.language,
+          ])
+        : null,
+      el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.star), String(repo.stargazers_count)]),
+      el('span', { class: 'repo-meta-item' }, [svgIcon(ICONS.fork), String(repo.forks_count)]),
+      el('span', { class: 'repo-meta-item' }, `Updated ${formatRelativeTime(repo.pushed_at || repo.updated_at)}`),
+    ]),
+    el('div', { class: 'repo-card-actions' }, [
+      el('button', { type: 'button', class: 'btn btn-sm', onClick: () => repoModal.open(state.username, repo.name, repo) }, 'Inspect Repo'),
+      liveUrl
+        ? el('a', { class: 'btn btn-sm', href: liveUrl, target: '_blank', rel: 'noopener noreferrer' }, [svgIcon(ICONS.external), 'Live Demo'])
+        : null,
+      el('a', { class: 'btn btn-sm', href: repo.html_url, target: '_blank', rel: 'noopener noreferrer' }, 'GitHub'),
+    ]),
+  ]);
+}
+
+/* Overview Tab (Heatmap + Language Distribution) */
+function renderOverview() {
+  const panelInner = document.getElementById('overview-content');
+  const nonForks = state.repos.filter((r) => !r.fork);
   const langCounts = {};
   for (const r of nonForks) {
     if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
   }
   const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
   const totalLangRepos = sortedLangs.reduce((s, [, c]) => s + c, 0) || 1;
-  const topLang = sortedLangs[0]?.[0] || 'Multi-stack';
 
-  // Featured / Pinned selection
-  let featured = [];
-  if (isDefault) {
-    for (const name of NK_ALAM_PINNED) {
-      const found = repos.find((r) => r.name.toLowerCase() === name.toLowerCase());
-      if (found) featured.push(found);
-    }
-  }
-  if (featured.length < 6) {
-    const rest = nonForks
-      .filter((r) => !featured.includes(r))
-      .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at));
-    featured = [...featured, ...rest].slice(0, 6);
-  }
-
-  // Hero Banner
-  const tickerText = el('span', {}, isDefault ? HERO_PHRASES[0] : u.bio || `${u.public_repos} public repositories on GitHub`);
-  const pauseBtn = el('button', { type: 'button', class: 'btn btn-sm', style: 'margin-inline-start: auto;' }, 'Pause');
-
-  const hero = el('section', { class: 'hero-banner' }, [
-    el('div', { style: 'display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;' }, [
-      el('span', { class: 'hero-eyebrow' }, `~/github/${u.login}`),
-      isDefault ? pauseBtn : null,
-    ]),
-    el('h2', { class: 'hero-headline' }, isDefault ? "Hey there, I'm Nk Alam" : `${u.name || u.login} on GitHub`),
-    el('div', { class: 'hero-typing' }, [
-      tickerText,
-      isDefault ? el('span', { class: 'typing-cursor', 'aria-hidden': 'true' }) : null,
-    ]),
-    el('div', { class: 'hero-tags' }, [
-      el('span', { class: 'hero-tag' }, `${u.public_repos} Public Repos`),
-      el('span', { class: 'hero-tag' }, `Primary: ${topLang}`),
-      liveDemos > 0 ? el('span', { class: 'hero-tag' }, `${liveDemos} Live Deployments`) : null,
-      u.location ? el('span', { class: 'hero-tag' }, u.location) : null,
-    ]),
-  ]);
-
-  if (isDefault) startHeroTypewriter(tickerText, pauseBtn);
-
-  // KPI Grid
-  const kpis = el('div', { class: 'kpi-grid' }, [
-    el('div', { class: 'kpi-card' }, [
-      el('span', { class: 'kpi-label' }, ['Repositories', svgIcon(ICONS.repo)]),
-      el('strong', { class: 'kpi-value' }, String(u.public_repos)),
-      el('span', { class: 'kpi-sub' }, `${nonForks.length} source · ${repos.length - nonForks.length} forks`),
-    ]),
-    el('div', { class: 'kpi-card' }, [
-      el('span', { class: 'kpi-label' }, ['Stars & Forks', svgIcon(ICONS.star)]),
-      el('strong', { class: 'kpi-value' }, String(totalStars)),
-      el('span', { class: 'kpi-sub' }, `${totalForks} total forks`),
-    ]),
-    el('div', { class: 'kpi-card' }, [
-      el('span', { class: 'kpi-label' }, ['Live Demos', svgIcon(ICONS.external)]),
-      el('strong', { class: 'kpi-value' }, String(liveDemos)),
-      el('span', { class: 'kpi-sub' }, 'Deployed homepages'),
-    ]),
-    el('div', { class: 'kpi-card' }, [
-      el('span', { class: 'kpi-label' }, ['Top Language', svgIcon(ICONS.commit)]),
-      el('strong', { class: 'kpi-value' }, topLang),
-      el('span', { class: 'kpi-sub' }, `${sortedLangs.length} languages detected`),
-    ]),
-  ]);
-
-  // Language Distribution Card
   const langCard = el('section', { class: 'card' }, [
     el('div', { class: 'card-header' }, [
-      el('h2', { class: 'card-title' }, 'Language Distribution'),
-      el('span', { class: 'card-subtitle' }, 'Click any language to filter repos'),
+      el('h3', { class: 'card-title' }, 'Language Distribution'),
+      el('span', { class: 'card-subtitle' }, 'Click any language to filter repositories'),
     ]),
     sortedLangs.length > 0
       ? el(
@@ -676,89 +621,13 @@ function renderOverview() {
     ),
   ]);
 
-  // Interactive Tech Stack Card
-  const stackItems = isDefault
-    ? NK_ALAM_TECH_STACK
-    : [
-        ...sortedLangs.map(([name]) => ({ name, cat: 'Languages' })),
-        ...Array.from(new Set(repos.flatMap((r) => r.topics || []))).map((name) => ({ name, cat: 'Topics' })),
-      ];
-  const categories = ['All', ...new Set(stackItems.map((s) => s.cat))];
-  if (!categories.includes(state.stackFilter)) state.stackFilter = 'All';
-
-  const stackGridEl = el('div', { class: 'stack-grid' });
-  const stackTabsEl = el('div', { class: 'stack-tabs', role: 'group', 'aria-label': 'Filter technology stack' });
-
-  function updateStackView() {
-    stackTabsEl.replaceChildren(
-      ...categories.map((cat) =>
-        el(
-          'button',
-          {
-            type: 'button',
-            class: 'chip-btn btn-sm',
-            'aria-pressed': String(state.stackFilter === cat),
-            onClick: () => {
-              state.stackFilter = cat;
-              updateStackView();
-            },
-          },
-          cat,
-        ),
-      ),
-    );
-    const filtered = state.stackFilter === 'All' ? stackItems : stackItems.filter((s) => s.cat === state.stackFilter);
-    stackGridEl.replaceChildren(
-      ...filtered.map((item) =>
-        el('span', { class: 'tech-pill' }, [
-          item.name,
-          state.stackFilter === 'All' ? el('span', { class: 'tech-cat-tag' }, `· ${item.cat}`) : null,
-        ]),
-      ),
-    );
-  }
-  updateStackView();
-
-  const stackCard = el('section', { class: 'card' }, [
-    el('div', { class: 'card-header' }, [
-      el('h2', { class: 'card-title' }, isDefault ? 'Tech Stack & Engineering Focus' : 'Languages & Topics'),
-      el('span', { class: 'card-subtitle' }, `${stackItems.length} skills`),
-    ]),
-    stackTabsEl,
-    stackGridEl,
-  ]);
-
-  // Featured Repositories Card
-  const featuredSection = el('section', { class: 'card' }, [
-    el('div', { class: 'card-header' }, [
-      el('h2', { class: 'card-title' }, isDefault ? 'Pinned & Featured Repositories' : 'Top Repositories'),
-      el(
-        'button',
-        {
-          type: 'button',
-          class: 'btn btn-sm',
-          onClick: () => activateTab('repositories'),
-        },
-        `View all (${repos.length})`,
-      ),
-    ]),
-    el('div', { class: 'repo-grid' }, featured.map(createRepoCard)),
-  ]);
-
-  panelInner.replaceChildren(
-    hero,
-    kpis,
-    featuredSection,
-    heatmapSection.element,
-    el('div', { class: 'two-col-split' }, [langCard, stackCard]),
-  );
+  panelInner.replaceChildren(heatmapSection.element, langCard);
 }
 
-/* Repositories Tab Renderer (Live Search, Type, Language, Sort, Pagination) */
+/* Repositories Tab */
 function renderRepositories() {
   const container = document.getElementById('repositories-content');
   const repos = state.repos;
-
   const languages = Array.from(new Set(repos.map((r) => r.language).filter(Boolean))).sort();
 
   const searchInput = el('input', {
@@ -769,36 +638,24 @@ function renderRepositories() {
     value: state.repoFilters.query,
   });
 
-  const typeSelect = el(
-    'select',
-    { id: 'repo-type-select', class: 'select', 'aria-label': 'Filter by repository type' },
-    [
-      el('option', { value: 'all', selected: state.repoFilters.type === 'all' }, 'Type: All'),
-      el('option', { value: 'sources', selected: state.repoFilters.type === 'sources' }, 'Type: Sources'),
-      el('option', { value: 'forks', selected: state.repoFilters.type === 'forks' }, 'Type: Forks'),
-      el('option', { value: 'demo', selected: state.repoFilters.type === 'demo' }, 'Has Live Demo'),
-    ],
-  );
+  const typeSelect = el('select', { id: 'repo-type-select', class: 'select', 'aria-label': 'Filter by repository type' }, [
+    el('option', { value: 'all', selected: state.repoFilters.type === 'all' }, 'Type: All'),
+    el('option', { value: 'sources', selected: state.repoFilters.type === 'sources' }, 'Type: Sources'),
+    el('option', { value: 'forks', selected: state.repoFilters.type === 'forks' }, 'Type: Forks'),
+    el('option', { value: 'demo', selected: state.repoFilters.type === 'demo' }, 'Has Live Demo'),
+  ]);
 
-  const langSelect = el(
-    'select',
-    { id: 'repo-lang-select', class: 'select', 'aria-label': 'Filter by programming language' },
-    [
-      el('option', { value: 'all', selected: state.repoFilters.language === 'all' }, 'Language: All'),
-      ...languages.map((l) => el('option', { value: l, selected: state.repoFilters.language === l }, l)),
-    ],
-  );
+  const langSelect = el('select', { id: 'repo-lang-select', class: 'select', 'aria-label': 'Filter by language' }, [
+    el('option', { value: 'all', selected: state.repoFilters.language === 'all' }, 'Language: All'),
+    ...languages.map((l) => el('option', { value: l, selected: state.repoFilters.language === l }, l)),
+  ]);
 
-  const sortSelect = el(
-    'select',
-    { id: 'repo-sort-select', class: 'select', 'aria-label': 'Sort repositories' },
-    [
-      el('option', { value: 'updated', selected: state.repoFilters.sort === 'updated' }, 'Sort: Last updated'),
-      el('option', { value: 'stars', selected: state.repoFilters.sort === 'stars' }, 'Sort: Most stars'),
-      el('option', { value: 'forks', selected: state.repoFilters.sort === 'forks' }, 'Sort: Most forks'),
-      el('option', { value: 'name', selected: state.repoFilters.sort === 'name' }, 'Sort: Name (A–Z)'),
-    ],
-  );
+  const sortSelect = el('select', { id: 'repo-sort-select', class: 'select', 'aria-label': 'Sort repositories' }, [
+    el('option', { value: 'updated', selected: state.repoFilters.sort === 'updated' }, 'Sort: Last updated'),
+    el('option', { value: 'stars', selected: state.repoFilters.sort === 'stars' }, 'Sort: Most stars'),
+    el('option', { value: 'forks', selected: state.repoFilters.sort === 'forks' }, 'Sort: Most forks'),
+    el('option', { value: 'name', selected: state.repoFilters.sort === 'name' }, 'Sort: Name (A–Z)'),
+  ]);
 
   const countLabel = el('span', { class: 'card-subtitle', 'aria-live': 'polite' });
   const resultsGrid = el('div', { class: 'repo-grid' });
@@ -850,8 +707,7 @@ function renderRepositories() {
     }
 
     const limit = state.repoFilters.showAll ? filtered.length : 12;
-    const visible = filtered.slice(0, limit);
-    resultsGrid.replaceChildren(...visible.map(createRepoCard));
+    resultsGrid.replaceChildren(...filtered.slice(0, limit).map(createRepoCard));
 
     if (filtered.length > 12) {
       footerWrap.replaceChildren(
@@ -881,23 +737,14 @@ function renderRepositories() {
       applyFilter();
     }, 120);
   });
-  typeSelect.addEventListener('change', () => {
-    state.repoFilters.type = typeSelect.value;
-    applyFilter();
-  });
-  langSelect.addEventListener('change', () => {
-    state.repoFilters.language = langSelect.value;
-    applyFilter();
-  });
-  sortSelect.addEventListener('change', () => {
-    state.repoFilters.sort = sortSelect.value;
-    applyFilter();
-  });
+  typeSelect.addEventListener('change', () => { state.repoFilters.type = typeSelect.value; applyFilter(); });
+  langSelect.addEventListener('change', () => { state.repoFilters.language = langSelect.value; applyFilter(); });
+  sortSelect.addEventListener('change', () => { state.repoFilters.sort = sortSelect.value; applyFilter(); });
 
   container.replaceChildren(
     el('section', { class: 'card' }, [
       el('div', { class: 'card-header' }, [
-        el('h2', { class: 'card-title' }, 'Public Repositories'),
+        el('h3', { class: 'card-title' }, 'Public Repositories'),
         countLabel,
       ]),
       el('div', { class: 'repo-toolbar' }, [
@@ -913,11 +760,10 @@ function renderRepositories() {
     resultsGrid,
     footerWrap,
   );
-
   applyFilter();
 }
 
-/* Activity Tab Renderer (Real Events + Real Repo Commit Fallback when 90d event window is empty) */
+/* Activity Tab */
 async function renderActivity() {
   const container = document.getElementById('activity-content');
   const events = state.events;
@@ -930,7 +776,6 @@ async function renderActivity() {
         const repoName = ev.repo?.name || '';
         let summary = `${ev.type} on ${repoName}`;
         let detail = '';
-
         if (ev.type === 'PushEvent') {
           const count = ev.payload?.size || ev.payload?.commits?.length || 1;
           summary = `Pushed ${count} commit${count === 1 ? '' : 's'} to ${repoName}`;
@@ -941,14 +786,7 @@ async function renderActivity() {
           summary = `Starred ${repoName}`;
         } else if (ev.type === 'ForkEvent') {
           summary = `Forked ${repoName}`;
-        } else if (ev.type === 'PullRequestEvent') {
-          summary = `${ev.payload?.action || 'Updated'} PR #${ev.payload?.number || ''} in ${repoName}`;
-          detail = ev.payload?.pull_request?.title || '';
-        } else if (ev.type === 'IssuesEvent') {
-          summary = `${ev.payload?.action || 'Updated'} issue #${ev.payload?.issue?.number || ''} in ${repoName}`;
-          detail = ev.payload?.issue?.title || '';
         }
-
         return el('li', { class: 'timeline-item' }, [
           el('div', { class: 'timeline-icon', 'aria-hidden': 'true' }, svgIcon(ICONS.commit)),
           el('div', { class: 'timeline-body' }, [
@@ -959,25 +797,14 @@ async function renderActivity() {
         ]);
       }),
     );
-
     container.replaceChildren(
       el('section', { class: 'card' }, [
-        el('div', { class: 'card-header' }, [
-          el('h2', { class: 'card-title' }, 'Live Public GitHub Events'),
-          el('span', { class: 'card-subtitle' }, `${events.length} recent events`),
-        ]),
+        el('div', { class: 'card-header' }, [el('h3', { class: 'card-title' }, 'Live Public GitHub Events')]),
         list,
       ]),
     );
     return;
   }
-
-  // GitHub /events/public only retains trailing 90 days; load real recent commits from top pushed repos
-  container.replaceChildren(
-    el('div', { class: 'card' }, [
-      el('div', { class: 'skeleton', style: 'height: 6rem' }),
-    ]),
-  );
 
   const recentRepos = [...state.repos]
     .filter((r) => !r.fork)
@@ -1010,18 +837,9 @@ async function renderActivity() {
   timelineItems.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   container.replaceChildren(
-    el('div', { class: 'notice-banner' }, [
-      el(
-        'span',
-        {},
-        'GitHub’s /events/public stream retains only the trailing 90 days. Showing live commit history directly from the most recently pushed repositories.',
-      ),
-    ]),
+    el('div', { class: 'notice-banner' }, 'GitHub’s /events/public stream retains only the trailing 90 days. Showing live commit history from the most recently pushed repositories.'),
     el('section', { class: 'card' }, [
-      el('div', { class: 'card-header' }, [
-        el('h2', { class: 'card-title' }, 'Recent Repository Commits'),
-        el('span', { class: 'card-subtitle' }, `Across ${recentRepos.length} recently updated repos`),
-      ]),
+      el('div', { class: 'card-header' }, [el('h3', { class: 'card-title' }, 'Recent Repository Commits')]),
       timelineItems.length > 0
         ? el(
             'ol',
@@ -1031,26 +849,8 @@ async function renderActivity() {
                 el('div', { class: 'timeline-icon', 'aria-hidden': 'true' }, svgIcon(ICONS.commit)),
                 el('div', { class: 'timeline-body' }, [
                   el('div', { style: 'display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;' }, [
-                    el(
-                      'button',
-                      {
-                        type: 'button',
-                        class: 'repo-title-btn',
-                        style: 'font-size: var(--text-sm);',
-                        onClick: () => repoModal.open(state.username, item.repo.name, item.repo),
-                      },
-                      item.repo.name,
-                    ),
-                    el(
-                      'a',
-                      {
-                        class: 'commit-sha',
-                        href: item.url,
-                        target: '_blank',
-                        rel: 'noopener noreferrer',
-                      },
-                      item.sha.slice(0, 7),
-                    ),
+                    el('button', { type: 'button', class: 'repo-title-btn', style: 'font-size: var(--text-sm);', onClick: () => repoModal.open(state.username, item.repo.name, item.repo) }, item.repo.name),
+                    el('a', { class: 'commit-sha', href: item.url, target: '_blank', rel: 'noopener noreferrer' }, item.sha.slice(0, 7)),
                   ]),
                   el('div', { class: 'timeline-detail' }, item.message),
                   el('span', { class: 'timeline-time' }, formatRelativeTime(item.date)),
@@ -1063,7 +863,7 @@ async function renderActivity() {
   );
 }
 
-/* README Tab Renderer */
+/* README Tab */
 async function renderReadmeTab() {
   const container = document.getElementById('readme-content');
   const mdText = state.readmeText;
@@ -1083,20 +883,15 @@ async function renderReadmeTab() {
 
   const copyBtn = el(
     'button',
-    {
-      type: 'button',
-      class: 'btn btn-sm',
-      onClick: () => copyToClipboard(mdText || '', 'Copied README.md'),
-    },
+    { type: 'button', class: 'btn btn-sm', onClick: () => copyToClipboard(mdText || '', 'Copied README.md') },
     [svgIcon(ICONS.copy), 'Copy'],
   );
 
   const body = el('div', { class: 'markdown-body' });
-
   container.replaceChildren(
     el('section', { class: 'card' }, [
       el('div', { class: 'card-header' }, [
-        el('h2', { class: 'card-title' }, `${state.username} / README.md`),
+        el('h3', { class: 'card-title' }, `${state.username} / README.md`),
         el('div', { style: 'display: flex; gap: 0.4rem;' }, [toggleBtn, copyBtn]),
       ]),
       body,
@@ -1104,74 +899,110 @@ async function renderReadmeTab() {
   );
 
   if (!mdText) {
-    body.replaceChildren(el('p', { class: 'card-subtitle' }, 'No profile README.md found for this user.'));
+    body.replaceChildren(el('p', { class: 'card-subtitle' }, 'No profile README.md found.'));
     return;
   }
-
-  if (state.readmeRawMode) {
-    body.replaceChildren(
-      el(
-        'pre',
-        {},
-        el('code', {}, mdText),
-      ),
-    );
-  } else {
-    await renderMarkdownInto(body, mdText);
-  }
+  if (state.readmeRawMode) body.replaceChildren(el('pre', {}, el('code', {}, mdText)));
+  else await renderMarkdownInto(body, mdText);
 }
 
-/* Main Data Loader */
+/* Tech Stack Section */
+function renderStackSection() {
+  const container = document.getElementById('stack-container');
+  const isDefault = state.user?.login?.toLowerCase() === DEFAULT_USER;
+  const items = isDefault
+    ? NK_ALAM_TECH_STACK
+    : Array.from(new Set(state.repos.map((r) => r.language).filter(Boolean))).map((name) => ({ name, cat: 'Languages' }));
+
+  const categories = ['All', ...new Set(items.map((i) => i.cat))];
+  if (!categories.includes(state.stackFilter)) state.stackFilter = 'All';
+
+  const tabsEl = el('div', { class: 'stack-tabs', role: 'group', 'aria-label': 'Filter technology stack' });
+  const gridEl = el('div', { class: 'stack-grid' });
+
+  function update() {
+    tabsEl.replaceChildren(
+      ...categories.map((cat) =>
+        el(
+          'button',
+          {
+            type: 'button',
+            class: 'chip-btn btn-sm',
+            'aria-pressed': String(state.stackFilter === cat),
+            onClick: () => {
+              state.stackFilter = cat;
+              update();
+            },
+          },
+          cat,
+        ),
+      ),
+    );
+    const filtered = state.stackFilter === 'All' ? items : items.filter((i) => i.cat === state.stackFilter);
+    gridEl.replaceChildren(
+      ...filtered.map((item) =>
+        el('span', { class: 'tech-pill' }, [
+          item.name,
+          state.stackFilter === 'All' ? el('span', { class: 'tech-cat-tag' }, `· ${item.cat}`) : null,
+        ]),
+      ),
+    );
+  }
+  update();
+  container.replaceChildren(tabsEl, gridEl);
+}
+
+/* Main Loader */
 async function loadProfile(username, { forceRefresh = false } = {}) {
   state.username = username.trim() || DEFAULT_USER;
-  document.title = `${state.username} · GitHub Profile Explorer`;
+  document.title = `${state.username} — Full-Stack, Mobile & Cloud Systems Engineer`;
 
   const url = new URL(location.href);
   if (state.username.toLowerCase() === DEFAULT_USER) url.searchParams.delete('user');
   else url.searchParams.set('user', state.username);
   history.replaceState(null, '', url);
 
-  document.getElementById('brand-handle').textContent = state.username;
-
   try {
-    const [user, socials, repos, events, readme] = await Promise.all([
+    const [user, , repos, events, readme, contrib] = await Promise.all([
       fetchUserProfile(state.username, { forceRefresh }),
       fetchUserSocialAccounts(state.username, { forceRefresh }),
       fetchUserRepos(state.username, { forceRefresh }),
       fetchUserEvents(state.username, { forceRefresh }).catch(() => []),
       fetchProfileReadme(state.username, { forceRefresh }).catch(() => ''),
+      fetchContributions(state.username, 'last', forceRefresh).catch(() => null),
     ]);
 
     state.user = user;
-    state.socials = socials;
     state.repos = Array.isArray(repos) ? repos : [];
     state.events = Array.isArray(events) ? events : [];
     state.readmeText = readme;
+    state.contribTotal = contrib?.total?.lastYear ?? null;
 
+    document.getElementById('brand-handle').textContent = user.name || user.login;
     document.getElementById('repo-tab-count').textContent = String(state.repos.length);
     document.getElementById('activity-tab-count').textContent = String(state.events.length || state.repos.filter((r) => !r.fork).length);
 
-    renderSidebar();
+    renderHero();
+    renderFeaturedWork();
     renderOverview();
     renderRepositories();
     renderActivity();
     renderReadmeTab();
+    renderStackSection();
 
     const createdYear = new Date(user.created_at).getFullYear();
-    heatmapSection.load(state.username, 'last', { createdYear, forceRefresh });
+    await heatmapSection.load(state.username, 'last', { createdYear, forceRefresh });
+    refreshScrollAnimations();
   } catch (err) {
-    const overview = document.getElementById('overview-content');
-    overview.replaceChildren(
+    document.getElementById('hero-telemetry').replaceChildren(
       el('div', { class: 'empty-state' }, [
-        el('h2', {}, 'Could not fetch GitHub profile'),
-        el('p', {}, err.message),
-        el('div', { style: 'display: flex; gap: 0.5rem; margin-block-start: 0.5rem;' }, [
-          el('button', { type: 'button', class: 'btn btn-primary btn-sm', onClick: () => settingsModal.open() }, 'Open API Settings'),
-          el('button', { type: 'button', class: 'btn btn-sm', onClick: () => loadProfile(DEFAULT_USER) }, 'Load @nk-alam'),
-        ]),
+        el('strong', {}, 'Could not load GitHub profile'),
+        el('p', { class: 'card-subtitle' }, err.message),
+        el('button', { type: 'button', class: 'btn btn-primary btn-sm', onClick: () => settingsModal.open() }, 'Open API Settings'),
       ]),
     );
   }
 }
 
+initPortfolioAnimations();
 loadProfile(state.username);
