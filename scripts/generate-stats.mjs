@@ -60,6 +60,20 @@ async function fetchJson(url) {
   return res.json();
 }
 
+function wrapTwoLines(text, maxLen = 44) {
+  const words = text.split(/\s+/);
+  let line1 = '';
+  let line2 = '';
+  for (const w of words) {
+    if ((line1 + ' ' + w).trim().length <= maxLen && !line2) {
+      line1 = (line1 + ' ' + w).trim();
+    } else {
+      line2 = (line2 + ' ' + w).trim();
+    }
+  }
+  return [line1, line2];
+}
+
 function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear, sortedLangs, totalLangRepos, contribList }) {
   const barWidth = 326;
   let offsetX = 0;
@@ -70,7 +84,7 @@ function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear,
           ? Math.max(4, barWidth - offsetX)
           : Math.max(6, Math.round((count / totalLangRepos) * barWidth));
       const color = LANG_COLORS[lang] || '#8b949e';
-      const rect = `<rect x="${offsetX}" y="0" width="${w}" height="10" fill="${color}"/>`;
+      const rect = `<rect x="${offsetX}" y="0" width="${w}" height="10" rx="2" fill="${color}"/>`;
       offsetX += w;
       return rect;
     })
@@ -114,17 +128,7 @@ function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear,
   const updatedDate = new Date().toISOString().slice(0, 10);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" role="img" aria-label="Live GitHub engineering statistics for ${esc(USERNAME)}">
-  <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#131922"/>
-    </linearGradient>
-    <clipPath id="barClip">
-      <rect x="0" y="0" width="${barWidth}" height="10" rx="5"/>
-    </clipPath>
-  </defs>
-
-  <rect width="840" height="280" rx="16" fill="url(#cardBg)" stroke="#30363d" stroke-width="1.2"/>
+  <rect width="840" height="280" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
 
   <!-- Left Panel: Engineering Snapshot -->
   <g transform="translate(28, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
@@ -158,7 +162,7 @@ function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear,
     <text x="0" y="16" fill="#58a6ff" font-size="13.5" font-weight="700" letter-spacing="0.5">TOP LANGUAGES (SOURCE REPOS)</text>
     <text x="0" y="34" fill="#7d8590" font-size="11.5">Computed across ${nonForks.length} non-fork repositories</text>
 
-    <g transform="translate(0, 54)" clip-path="url(#barClip)">
+    <g transform="translate(0, 54)">
       ${barSegments}
     </g>
 
@@ -185,27 +189,26 @@ function buildFeaturedSvg(repos) {
 
     const col = idx % 2;
     const row = Math.floor(idx / 2);
-    const x = col * 612;
-    const y = row * 144;
+    const x = col * 428;
+    const y = row * 150;
 
-    const line1 = spec.summary.slice(0, 56);
-    const line2 = spec.summary.slice(56).trim();
+    const [line1, line2] = wrapTwoLines(spec.summary, 42);
 
     return `
   <g transform="translate(${x}, ${y})">
-    <rect width="588" height="128" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="22" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700">${esc(spec.name)}</text>
-    <rect x="444" y="17" width="122" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="505" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11" font-weight="600">${esc(spec.tag)}</text>
-    <text x="22" y="62" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">${esc(line1)}</text>
-    <text x="22" y="81" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5">${esc(line2)}</text>
-    <circle cx="28" cy="106" r="5" fill="${color}"/>
-    <text x="40" y="110" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">${esc(lang)}</text>
-    <text x="148" y="110" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ ${stars}   ⑂ ${forks}</text>
+    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">${esc(spec.name)}</text>
+    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">${esc(spec.tag)}</text>
+    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">${esc(line1)}</text>
+    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">${esc(line2)}</text>
+    <circle cx="26" cy="110" r="5" fill="${color}"/>
+    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">${esc(lang)}</text>
+    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ ${stars}   ⑂ ${forks}</text>
   </g>`;
   }).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 276" width="1200" height="276" role="img" aria-label="Featured Production Repositories for ${esc(USERNAME)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-label="Featured Production Repositories for ${esc(USERNAME)}">
   ${cards}
 </svg>
 `;

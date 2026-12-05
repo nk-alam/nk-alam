@@ -7,7 +7,7 @@
 <br/><br/>
 
 <a href="https://nkalam.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=580&lines=Full-Stack+Engineer+%40+ProCody+Studios;TypeScript+%C2%B7+Next.js+%C2%B7+Node.js+%C2%B7+FastAPI;React+Native+%C2%B7+Flutter+%C2%B7+Kotlin+Android;Docker+%C2%B7+Kubernetes+%C2%B7+AWS+%C2%B7+PostgreSQL" alt="Dynamic engineering highlights" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=460&lines=Full-Stack+Engineer+%40+ProCody+Studios;TypeScript+%C2%B7+Next.js+%C2%B7+Node.js;React+Native+%C2%B7+Flutter+%C2%B7+Kotlin;Docker+%C2%B7+Kubernetes+%C2%B7+AWS" alt="Dynamic engineering highlights" />
 </a>
 
 <br/>
