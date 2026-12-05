@@ -1,11 +1,4 @@
 <div align="center">
-
-<a href="https://nkalam.vercel.app">
-  <img src="https://raw.githubusercontent.com/nk-alam/nk-alam/main/assets/hero-banner.svg" alt="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer" />
-</a>
-
-<br/><br/>
-
 <a href="https://nkalam.vercel.app">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=460&lines=Full-Stack+Engineer+%40+ProCody+Studios;TypeScript+%C2%B7+Next.js+%C2%B7+Node.js;React+Native+%C2%B7+Flutter+%C2%B7+Kotlin;Docker+%C2%B7+Kubernetes+%C2%B7+AWS" alt="Dynamic engineering highlights" />
 </a>
@@ -17,10 +10,6 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nk-alam/)
 [![Followers](https://img.shields.io/github/followers/nk-alam?style=for-the-badge&color=30363D&labelColor=0D1117&logo=github)](https://github.com/nk-alam?tab=followers)
 ![Profile Views](https://komarev.com/ghpvc/?username=nk-alam&color=39d353&style=for-the-badge&label=VIEWS)
-
-<br/><br/>
-
-<img src="https://raw.githubusercontent.com/nk-alam/nk-alam/main/assets/capabilities.svg" alt="Core engineering capabilities: Web & SaaS, Mobile Apps, APIs & Cloud" />
 
 </div>
 
