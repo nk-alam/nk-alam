@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nk Alam — Product Engineer &amp; Full-Stack Architect</title>
-  <meta name="description" content="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer at ProCody Studios. Crafting fast web platforms, mobile apps, and scalable APIs.">
+  <title>Nk Alam — Software Engineer</title>
+  <meta name="description" content="Nk Alam — Full-Stack, Mobile & Cloud Engineer at ProCody Studios. Building web platforms, mobile apps, and backend systems.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/base.css">
@@ -26,258 +26,132 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-  <div class="app-shell">
-    <!-- Floating Glassmorphic Header -->
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="#hero" class="brand-mark">
-          <span class="brand-monogram" aria-hidden="true">NK</span>
-          <span>Nk Alam</span>
-        </a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="wordmark">Nk Alam</a>
 
-        <nav class="header-nav" aria-label="Primary">
-          <a href="#work" class="nav-link">Work</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#stack" class="nav-link">Stack</a>
-          <a href="#process" class="nav-link">Process</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </nav>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-        <div class="header-actions">
-          <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-sm hide-xs">Hire Me</a>
-          <button type="button" id="theme-toggle" class="btn btn-sm" aria-label="Switch color theme">
-            <span data-theme-label>Theme</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="main-content" class="workspace" tabindex="-1">
-      <!-- 1. Editorial Hero -->
-      <section id="hero" class="section-block hero-section" aria-label="Introduction">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <span class="status-pill" data-animate="hero">
-              <span class="status-dot" aria-hidden="true"></span>
-              Available for Select Projects &amp; Senior Roles
-            </span>
-
-            <h1 class="hero-display" data-animate="hero">
-              Designing &amp; shipping <span class="hero-gradient-text">high-impact software</span> from idea to scale.
-            </h1>
-
-            <p class="hero-lead" data-animate="hero">
-              I'm <strong>Nk Alam</strong>, a Full-Stack, Mobile &amp; Cloud Engineer at <strong>ProCody Studios</strong> in India. I partner with founders and product teams to build fast web platforms, cross-platform mobile apps, and resilient backend architectures.
-            </p>
-
-            <div class="hero-cta-row" data-animate="hero">
-              <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-lg">Start a Project</a>
-              <a href="#work" class="btn btn-lg">View Selected Work</a>
-            </div>
-
-            <div class="hero-metrics" data-animate="hero">
-              <div class="metric-item">
-                <strong>20+</strong>
-                <span>Production Projects</span>
-              </div>
-              <div class="metric-item">
-                <strong>Full-Stack</strong>
-                <span>Web · Mobile · Cloud</span>
-              </div>
-              <div class="metric-item">
-                <strong>ProCody</strong>
-                <span>Studio Lead Engineer</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive Studio Card -->
-          <div class="bento-card studio-card" data-animate="hero">
-            <div class="studio-card-top">
-              <div class="studio-avatar" aria-hidden="true">NK</div>
-              <div>
-                <strong class="studio-name">Nk Alam</strong>
-                <span class="studio-role">ProCody Studios · India</span>
-              </div>
-              <button type="button" id="ticker-toggle" class="btn btn-sm" style="margin-inline-start: auto;">Pause</button>
-            </div>
-
-            <div class="hero-typing">
-              <span id="hero-ticker">Full-Stack Systems &amp; Product Engineering</span>
-              <span class="typing-cursor" aria-hidden="true"></span>
-            </div>
-
-            <pre class="telemetry-code"><code>const studioFocus = {
-  web: ["Next.js", "React", "TypeScript", "Tailwind"],
-  mobile: ["React Native", "Flutter", "Kotlin"],
-  backend: ["Node.js", "FastAPI", "PostgreSQL", "Redis"],
-  cloud: ["Docker", "Kubernetes", "AWS", "Vercel"],
-  goal: "Ship clean, fast, maintainable products"
-};</code></pre>
-
-            <div class="studio-links">
-              <a href="https://nkalam.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Portfolio</a>
-              <a href="https://www.linkedin.com/in/nk-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
-              <a href="https://github.com/nk-alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
-              <a href="https://www.youtube.com/@nk_alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTube</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Selected Work (Filterable Bento Showcase) -->
-      <section id="work" class="section-block" data-animate="reveal" aria-labelledby="work-heading">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">01 · Selected Work</span>
-            <h2 id="work-heading" class="section-title">Products, Platforms &amp; Open Source</h2>
-          </div>
-          <div id="work-filters" class="filter-bar" role="group" aria-label="Filter projects by category"></div>
-        </div>
-        <div id="work-grid" class="bento-2"></div>
-      </section>
-
-      <!-- 3. Services & Capabilities -->
-      <section id="services" class="section-block" data-animate="reveal" aria-labelledby="services-heading">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">02 · Services</span>
-            <h2 id="services-heading" class="section-title">How I Help Teams Ship Faster</h2>
-          </div>
-          <p class="section-desc">End-to-end engineering ownership from UI/UX architecture to production cloud deployment.</p>
-        </div>
-
-        <div class="bento-3">
-          <article class="bento-card service-card">
-            <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-            </div>
-            <h3 class="case-title">Web &amp; SaaS Engineering</h3>
-            <p class="case-desc">Custom web apps, admin dashboards, and SEO-optimized marketing sites engineered for Core Web Vitals and responsive accessibility.</p>
-            <div class="cap-pills">
-              <span class="cap-pill">Next.js</span>
-              <span class="cap-pill">React</span>
-              <span class="cap-pill">TypeScript</span>
-              <span class="cap-pill">Tailwind</span>
-            </div>
-          </article>
-
-          <article class="bento-card service-card">
-            <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-            </div>
-            <h3 class="case-title">Cross-Platform Mobile</h3>
-            <p class="case-desc">Smooth iOS and Android applications with native hardware integration, offline-first state, and store-ready release pipelines.</p>
-            <div class="cap-pills">
-              <span class="cap-pill">React Native</span>
-              <span class="cap-pill">Flutter</span>
-              <span class="cap-pill">Kotlin</span>
-            </div>
-          </article>
-
-          <article class="bento-card service-card">
-            <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 0 1 1.5-7.7A5.5 5.5 0 0 1 16.5 5a4.5 4.5 0 0 1 3 8.2"/><path d="M12 12v9m-3-3 3 3 3-3"/></svg>
-            </div>
-            <h3 class="case-title">APIs, Data &amp; Cloud</h3>
-            <p class="case-desc">Scalable REST/GraphQL microservices, PostgreSQL &amp; Redis optimization, and zero-downtime Docker/Kubernetes deployments.</p>
-            <div class="cap-pills">
-              <span class="cap-pill">Node.js</span>
-              <span class="cap-pill">FastAPI</span>
-              <span class="cap-pill">Docker</span>
-              <span class="cap-pill">AWS · K8s</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4. Technical Arsenal -->
-      <section id="stack" class="section-block" data-animate="reveal" aria-labelledby="stack-heading">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">03 · Technical Arsenal</span>
-            <h2 id="stack-heading" class="section-title">Stack &amp; Ecosystem</h2>
-          </div>
-          <p class="section-desc">Interactive filter across languages, frameworks, mobile, databases, and cloud tooling.</p>
-        </div>
-        <div id="stack-container" class="bento-card"></div>
-      </section>
-
-      <!-- 5. Process -->
-      <section id="process" class="section-block" data-animate="reveal" aria-labelledby="process-heading">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">04 · Engagement Model</span>
-            <h2 id="process-heading" class="section-title">How We Go From Idea to Production</h2>
-          </div>
-        </div>
-        <div class="process-strip">
-          <div class="bento-card process-card">
-            <span class="process-num">01</span>
-            <h3 class="case-title" style="font-size: 1.05rem;">Discovery &amp; Architecture</h3>
-            <p class="case-desc">Define clear product scope, database schema, API contracts, and UI wireframes before writing a single line of code.</p>
-          </div>
-          <div class="bento-card process-card">
-            <span class="process-num">02</span>
-            <h3 class="case-title" style="font-size: 1.05rem;">Iterative Sprint Delivery</h3>
-            <p class="case-desc">Weekly milestones with live staging previews, clean typed codebases, and transparent communication.</p>
-          </div>
-          <div class="bento-card process-card">
-            <span class="process-num">03</span>
-            <h3 class="case-title" style="font-size: 1.05rem;">Launch, Scale &amp; Handoff</h3>
-            <p class="case-desc">Performance tuning, CI/CD pipelines, monitoring, and full documentation for effortless team handoff.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Contact CTA -->
-      <section id="contact" class="section-block" data-animate="reveal" aria-labelledby="contact-heading">
-        <div class="bento-card contact-cta">
-          <span class="section-eyebrow">05 · Start a Conversation</span>
-          <h2 id="contact-heading" class="section-title">Have a product or role in mind?</h2>
-          <p class="section-desc">Available for freelance product builds, technical consulting, and full-time engineering roles.</p>
-          <div class="hero-cta-row">
-            <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-lg">Email nkalam.ind@gmail.com</a>
-            <button type="button" id="copy-email-btn" class="btn btn-lg">Copy Email Address</button>
-          </div>
-          <div class="social-row">
-            <a href="https://nkalam.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Portfolio</a>
-            <a href="https://www.linkedin.com/in/nk-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
-            <a href="https://github.com/nk-alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
-            <a href="https://stackoverflow.com/users/28482885/nk-alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Stack Overflow</a>
-            <a href="https://www.youtube.com/@nk_alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTube</a>
-            <a href="https://www.instagram.com/itz.rahul.d3v" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Instagram</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span>© 2026 Nk Alam · ProCody Studios</span>
-        <div class="footer-links">
-          <a href="#hero">Top</a>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="mailto:nkalam.ind@gmail.com">nkalam.ind@gmail.com</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Case Study Detail Modal -->
-  <dialog id="case-modal" class="app-dialog dialog-sm" aria-labelledby="case-modal-title">
-    <div class="dialog-head">
-      <h2 id="case-modal-title" class="card-title">Project Details</h2>
-      <button type="button" id="case-modal-close" class="icon-btn" aria-label="Close project details">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-          <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/>
-        </svg>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme">
+        <span data-theme-label>Theme</span>
       </button>
     </div>
-    <div id="case-modal-body" class="dialog-body"></div>
+  </header>
+
+  <main id="main-content" class="page" tabindex="-1">
+    <!-- Hero -->
+    <section id="top" class="hero" aria-label="Introduction">
+      <p class="eyebrow">Full-Stack &amp; Mobile Engineer · ProCody Studios</p>
+      <h1 class="hero-title">
+        Building fast web platforms, mobile apps, and resilient backend systems.
+      </h1>
+      <p class="hero-sub">
+        Based in India. I work with startups and engineering teams to ship production TypeScript, React, Flutter, Kotlin, and cloud-native Node.js / Python software.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:nkalam.ind@gmail.com" class="btn-solid">Get in touch</a>
+        <a href="#work" class="btn-ghost">Selected work ↓</a>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="section" aria-labelledby="work-heading">
+      <div class="section-bar">
+        <h2 id="work-heading" class="section-label">Selected Work</h2>
+        <div id="work-filters" class="filter-tabs" role="group" aria-label="Filter projects"></div>
+      </div>
+
+      <ul id="work-list" class="work-list"></ul>
+    </section>
+
+    <!-- About & Capabilities -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-label">Capabilities &amp; Stack</h2>
+
+      <div class="about-grid">
+        <div class="capabilities-list">
+          <div class="cap-row">
+            <h3>Web &amp; SaaS Platforms</h3>
+            <p>End-to-end applications with Next.js, React, and TypeScript—focused on clean architecture, speed, and accessibility.</p>
+          </div>
+          <div class="cap-row">
+            <h3>Mobile Engineering</h3>
+            <p>Cross-platform iOS and Android apps built with React Native, Flutter, and Kotlin with smooth native UX.</p>
+          </div>
+          <div class="cap-row">
+            <h3>APIs &amp; Cloud Infrastructure</h3>
+            <p>Microservices, PostgreSQL &amp; Redis data layers, and containerized deployments on Docker, Kubernetes, and AWS.</p>
+          </div>
+        </div>
+
+        <dl class="stack-dl">
+          <div class="stack-row">
+            <dt>Languages</dt>
+            <dd>TypeScript, JavaScript, Python, Kotlin, Java, PHP, C</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Frontend</dt>
+            <dd>React, Next.js, Vue.js, Tailwind CSS, Sass, HTML5, CSS3</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Backend</dt>
+            <dd>Node.js, Express, FastAPI, Nginx, REST, GraphQL</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Mobile</dt>
+            <dd>React Native, Flutter, Kotlin Android</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Data</dt>
+            <dd>PostgreSQL, MongoDB, Redis, MySQL, Firebase, SQLite</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Cloud</dt>
+            <dd>Docker, Kubernetes, AWS, GCP, Azure, Vercel, Linux</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-label">Contact</h2>
+      <p class="contact-lead">Available for select freelance projects, consulting, and full-time engineering roles.</p>
+      <div class="contact-actions">
+        <a href="mailto:nkalam.ind@gmail.com" class="btn-solid">nkalam.ind@gmail.com</a>
+        <button type="button" id="copy-email-btn" class="btn-ghost">Copy email</button>
+      </div>
+      <ul class="social-links">
+        <li><a href="https://nkalam.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/nk-alam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/nk-alam" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://stackoverflow.com/users/28482885/nk-alam" target="_blank" rel="noopener noreferrer">Stack Overflow ↗</a></li>
+        <li><a href="https://www.youtube.com/@nk_alam" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+        <li><a href="https://www.instagram.com/itz.rahul.d3v" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Nk Alam</span>
+      <span>ProCody Studios · India</span>
+    </div>
+  </footer>
+
+  <!-- Clean Project Detail Dialog -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <span id="dialog-meta" class="dialog-meta"></span>
+      <button type="button" id="dialog-close" class="dialog-close" aria-label="Close details">✕</button>
+    </div>
+    <h2 id="dialog-title" class="dialog-title"></h2>
+    <div id="dialog-body" class="dialog-content"></div>
   </dialog>
 
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
