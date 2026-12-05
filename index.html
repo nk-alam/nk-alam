@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="src/styles/components.css">
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <header class="site-header">
@@ -32,21 +33,29 @@
       <a href="#top" class="wordmark">Nk Alam</a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
 
-      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme">
-        <span data-theme-label>Theme</span>
-      </button>
+      <div class="header-controls">
+        <button type="button" id="cmd-btn" class="theme-btn" aria-label="Open command palette (Ctrl+K)">
+          <span class="hide-xs">Command</span> <kbd class="kbd-inline">⌘K</kbd>
+        </button>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch color theme">
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main-content" class="page" tabindex="-1">
     <!-- Hero -->
     <section id="top" class="hero" aria-label="Introduction">
-      <p class="eyebrow">Full-Stack &amp; Mobile Engineer · ProCody Studios</p>
+      <div class="hero-meta-row">
+        <p class="eyebrow">Full-Stack &amp; Mobile Engineer · ProCody Studios</p>
+        <p class="eyebrow" id="ist-clock" aria-label="Local time in India"></p>
+      </div>
       <h1 class="hero-title">
         Building fast web platforms, mobile apps, and resilient backend systems.
       </h1>
@@ -63,7 +72,11 @@
     <section id="work" class="section" aria-labelledby="work-heading">
       <div class="section-bar">
         <h2 id="work-heading" class="section-label">Selected Work</h2>
-        <div id="work-filters" class="filter-tabs" role="group" aria-label="Filter projects"></div>
+        <div class="work-controls">
+          <label for="work-search" class="visually-hidden">Filter projects by keyword</label>
+          <input id="work-search" type="search" class="work-search" placeholder="Filter by tech or name…" autocomplete="off">
+          <div id="work-filters" class="filter-tabs" role="group" aria-label="Filter projects"></div>
+        </div>
       </div>
 
       <ul id="work-list" class="work-list"></ul>
@@ -139,19 +152,34 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2026 Nk Alam</span>
+      <span>© 2026 Nk Alam · Press <kbd class="kbd-inline">Ctrl K</kbd> for quick actions</span>
       <span>ProCody Studios · India</span>
     </div>
   </footer>
 
-  <!-- Clean Project Detail Dialog -->
+  <!-- Project Detail Dialog with Prev/Next & Live Preview -->
   <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-top">
       <span id="dialog-meta" class="dialog-meta"></span>
-      <button type="button" id="dialog-close" class="dialog-close" aria-label="Close details">✕</button>
+      <div class="dialog-nav">
+        <button type="button" id="dialog-prev" class="dialog-close" aria-label="Previous project">←</button>
+        <button type="button" id="dialog-next" class="dialog-close" aria-label="Next project">→</button>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Close details">✕</button>
+      </div>
     </div>
     <h2 id="dialog-title" class="dialog-title"></h2>
     <div id="dialog-body" class="dialog-content"></div>
+  </dialog>
+
+  <!-- Minimal Command Palette Dialog -->
+  <dialog id="cmd-dialog" class="project-dialog" aria-labelledby="cmd-heading">
+    <div class="dialog-top">
+      <h2 id="cmd-heading" class="dialog-meta" style="margin: 0;">Quick Command</h2>
+      <button type="button" id="cmd-close" class="dialog-close" aria-label="Close command palette">✕</button>
+    </div>
+    <label for="cmd-input" class="visually-hidden">Search commands and projects</label>
+    <input id="cmd-input" type="search" class="cmd-input" placeholder="Jump to section, open project, or toggle theme…" autocomplete="off">
+    <ul id="cmd-list" class="cmd-list"></ul>
   </dialog>
 
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>

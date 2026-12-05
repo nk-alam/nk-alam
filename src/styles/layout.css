@@ -1,4 +1,30 @@
-/* Editorial Layout — Native Smooth Scrolling, Generous Whitespace, Responsive Grid */
+/* Editorial Layout — Native Smooth Scrolling, Scroll Progress, Generous Whitespace */
+
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background: var(--text);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
 
 .site-header {
   position: sticky;
