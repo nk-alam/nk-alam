@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nk Alam — Full-Stack, Mobile &amp; Cloud Systems Engineer</title>
-  <meta name="description" content="Portfolio & Live GitHub Explorer for Nk Alam (@nk-alam) — Full-Stack, Mobile & Cloud-Native Systems Engineer at ProCody Studios.">
+  <title>Nk Alam — Product Engineer &amp; Full-Stack Architect</title>
+  <meta name="description" content="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer at ProCody Studios. Crafting fast web platforms, mobile apps, and scalable APIs.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/base.css">
@@ -29,48 +29,24 @@
   <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
+    <!-- Floating Glassmorphic Header -->
     <header class="site-header">
       <div class="header-inner">
-        <div class="brand-group">
-          <a href="#hero" class="brand-mark">
-            <span class="brand-monogram" aria-hidden="true">NK</span>
-            <span id="brand-handle">Nk Alam</span>
-          </a>
-        </div>
+        <a href="#hero" class="brand-mark">
+          <span class="brand-monogram" aria-hidden="true">NK</span>
+          <span>Nk Alam</span>
+        </a>
 
         <nav class="header-nav" aria-label="Primary">
           <a href="#work" class="nav-link">Work</a>
-          <a href="#capabilities" class="nav-link">Capabilities</a>
-          <a href="#github-live" class="nav-link">GitHub Live</a>
+          <a href="#services" class="nav-link">Services</a>
           <a href="#stack" class="nav-link">Stack</a>
+          <a href="#process" class="nav-link">Process</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
         <div class="header-actions">
-          <button type="button" id="cmd-trigger" class="search-trigger" aria-label="Open quick search and command palette">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/>
-            </svg>
-            <span class="hide-xs">Search / @user</span>
-            <kbd class="kbd hide-xs">Ctrl K</kbd>
-          </button>
-
-          <button type="button" id="quota-pill" class="btn btn-sm hide-xs" title="GitHub API quota &amp; token settings" aria-label="GitHub API quota and settings">
-            API Live
-          </button>
-
-          <button type="button" id="settings-btn" class="icon-btn" aria-label="GitHub API settings">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.162 1.41l.178.79c.056.25.24.448.49.514.23.06.473.001.648-.158l.592-.538c.585-.531 1.48-.517 2.047.032l.826.826c.549.566.563 1.462.032 2.047l-.538.592c-.159.175-.218.418-.158.648.066.25.264.434.514.49l.79.178c.765.172 1.315.718 1.379 1.461a8.2 8.2 0 0 1 0 1.402c-.064.743-.614 1.289-1.379 1.461l-.79.178a.652.652 0 0 0-.514.49c-.06.23-.001.473.158.648l.538.592c.531.585.517 1.48-.032 2.047l-.826.826c-.566.549-1.462.563-2.047.032l-.592-.538a.653.653 0 0 0-.648-.158.652.652 0 0 0-.49.514l-.178.79c-.172.765-.718 1.315-1.461 1.379a8.2 8.2 0 0 1-1.402 0c-.743-.064-1.289-.614-1.461-1.379l-.178-.79a.652.652 0 0 0-.49-.514.653.653 0 0 0-.648.158l-.592.538c-.585.531-1.48.517-2.047-.032l-.826-.826c-.549-.566-.563-1.462-.032-2.047l.538-.592a.653.653 0 0 0 .158-.648.652.652 0 0 0-.514-.49l-.79-.178C.645 9.99.095 9.444.031 8.701a8.2 8.2 0 0 1 0-1.402C.095 6.556.645 6.01 1.41 5.838l.79-.178a.652.652 0 0 0 .514-.49.653.653 0 0 0-.158-.648l-.538-.592c-.531-.585-.517-1.48.032-2.047l.826-.826c.566-.549 1.462-.563 2.047-.032l.592.538c.175.159.418.218.648.158a.652.652 0 0 0 .49-.514l.178-.79C6.01.645 6.556.095 7.299.031A8.2 8.2 0 0 1 8 0Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
-            </svg>
-          </button>
-
-          <button type="button" id="refresh-btn" class="icon-btn" aria-label="Refresh live GitHub data">
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/>
-            </svg>
-          </button>
-
+          <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-sm hide-xs">Hire Me</a>
           <button type="button" id="theme-toggle" class="btn btn-sm" aria-label="Switch color theme">
             <span data-theme-label>Theme</span>
           </button>
@@ -79,71 +55,107 @@
     </header>
 
     <main id="main-content" class="workspace" tabindex="-1">
-      <!-- Section 1: Editorial Hero -->
-      <section id="hero" class="section-block" aria-label="Introduction">
+      <!-- 1. Editorial Hero -->
+      <section id="hero" class="section-block hero-section" aria-label="Introduction">
         <div class="hero-grid">
           <div class="hero-copy">
             <span class="status-pill" data-animate="hero">
               <span class="status-dot" aria-hidden="true"></span>
               Available for Select Projects &amp; Senior Roles
             </span>
+
             <h1 class="hero-display" data-animate="hero">
-              Nk Alam — <span class="hero-gradient-text">Engineering Digital Products That Scale.</span>
+              Designing &amp; shipping <span class="hero-gradient-text">high-impact software</span> from idea to scale.
             </h1>
+
             <p class="hero-lead" data-animate="hero">
-              Full-Stack, Mobile &amp; Cloud-Native Systems Engineer at <strong>ProCody Studios</strong>. I design and ship fast web platforms, cross-platform mobile apps, and resilient microservice APIs.
+              I'm <strong>Nk Alam</strong>, a Full-Stack, Mobile &amp; Cloud Engineer at <strong>ProCody Studios</strong> in India. I partner with founders and product teams to build fast web platforms, cross-platform mobile apps, and resilient backend architectures.
             </p>
+
             <div class="hero-cta-row" data-animate="hero">
               <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-lg">Start a Project</a>
-              <a href="#work" class="btn btn-lg">Explore Selected Work</a>
-              <a href="https://github.com/nk-alam" target="_blank" rel="noopener noreferrer" class="btn btn-lg">GitHub Profile</a>
+              <a href="#work" class="btn btn-lg">View Selected Work</a>
             </div>
-            <div id="hero-kpis" class="kpi-grid" data-animate="hero">
-              <div class="kpi-card"><div class="skeleton" style="height: 3.5rem;"></div></div>
-              <div class="kpi-card"><div class="skeleton" style="height: 3.5rem;"></div></div>
-              <div class="kpi-card"><div class="skeleton" style="height: 3.5rem;"></div></div>
-              <div class="kpi-card"><div class="skeleton" style="height: 3.5rem;"></div></div>
+
+            <div class="hero-metrics" data-animate="hero">
+              <div class="metric-item">
+                <strong>20+</strong>
+                <span>Production Projects</span>
+              </div>
+              <div class="metric-item">
+                <strong>Full-Stack</strong>
+                <span>Web · Mobile · Cloud</span>
+              </div>
+              <div class="metric-item">
+                <strong>ProCody</strong>
+                <span>Studio Lead Engineer</span>
+              </div>
             </div>
           </div>
 
-          <div id="hero-telemetry" class="bento-card telemetry-card" data-animate="hero">
-            <div class="skeleton" style="height: 15rem;"></div>
+          <!-- Interactive Studio Card -->
+          <div class="bento-card studio-card" data-animate="hero">
+            <div class="studio-card-top">
+              <div class="studio-avatar" aria-hidden="true">NK</div>
+              <div>
+                <strong class="studio-name">Nk Alam</strong>
+                <span class="studio-role">ProCody Studios · India</span>
+              </div>
+              <button type="button" id="ticker-toggle" class="btn btn-sm" style="margin-inline-start: auto;">Pause</button>
+            </div>
+
+            <div class="hero-typing">
+              <span id="hero-ticker">Full-Stack Systems &amp; Product Engineering</span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </div>
+
+            <pre class="telemetry-code"><code>const studioFocus = {
+  web: ["Next.js", "React", "TypeScript", "Tailwind"],
+  mobile: ["React Native", "Flutter", "Kotlin"],
+  backend: ["Node.js", "FastAPI", "PostgreSQL", "Redis"],
+  cloud: ["Docker", "Kubernetes", "AWS", "Vercel"],
+  goal: "Ship clean, fast, maintainable products"
+};</code></pre>
+
+            <div class="studio-links">
+              <a href="https://nkalam.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Portfolio</a>
+              <a href="https://www.linkedin.com/in/nk-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">LinkedIn</a>
+              <a href="https://github.com/nk-alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+              <a href="https://www.youtube.com/@nk_alam" target="_blank" rel="noopener noreferrer" class="btn btn-sm">YouTube</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Selected Case Studies -->
+      <!-- 2. Selected Work (Filterable Bento Showcase) -->
       <section id="work" class="section-block" data-animate="reveal" aria-labelledby="work-heading">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">01 · Selected Production Work</span>
-            <h2 id="work-heading" class="section-title">Flagship Systems &amp; Open Source</h2>
+            <span class="section-eyebrow">01 · Selected Work</span>
+            <h2 id="work-heading" class="section-title">Products, Platforms &amp; Open Source</h2>
           </div>
-          <p class="section-desc">Live metrics synced from GitHub. Click any project to inspect its source tree, commits, and README.</p>
+          <div id="work-filters" class="filter-bar" role="group" aria-label="Filter projects by category"></div>
         </div>
-        <div id="featured-work-grid" class="bento-2">
-          <div class="bento-card"><div class="skeleton" style="height: 10rem;"></div></div>
-          <div class="bento-card"><div class="skeleton" style="height: 10rem;"></div></div>
-        </div>
+        <div id="work-grid" class="bento-2"></div>
       </section>
 
-      <!-- Section 3: Capabilities & Delivery -->
-      <section id="capabilities" class="section-block" data-animate="reveal" aria-labelledby="cap-heading">
+      <!-- 3. Services & Capabilities -->
+      <section id="services" class="section-block" data-animate="reveal" aria-labelledby="services-heading">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">02 · Capabilities</span>
-            <h2 id="cap-heading" class="section-title">What I Deliver for Clients &amp; Teams</h2>
+            <span class="section-eyebrow">02 · Services</span>
+            <h2 id="services-heading" class="section-title">How I Help Teams Ship Faster</h2>
           </div>
-          <p class="section-desc">End-to-end ownership from system architecture and UI polish to cloud deployment.</p>
+          <p class="section-desc">End-to-end engineering ownership from UI/UX architecture to production cloud deployment.</p>
         </div>
 
         <div class="bento-3">
-          <article class="bento-card">
+          <article class="bento-card service-card">
             <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25Zm1.75-.25a.25.25 0 0 0-.25.25V5h13V2.75a.25.25 0 0 0-.25-.25ZM14.5 6.5h-13v6.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Z"/></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
             </div>
-            <h3 class="case-title">Web &amp; SaaS Platforms</h3>
-            <p class="case-desc">Production web applications engineered for Core Web Vitals, accessibility, and clean maintainability.</p>
+            <h3 class="case-title">Web &amp; SaaS Engineering</h3>
+            <p class="case-desc">Custom web apps, admin dashboards, and SEO-optimized marketing sites engineered for Core Web Vitals and responsive accessibility.</p>
             <div class="cap-pills">
               <span class="cap-pill">Next.js</span>
               <span class="cap-pill">React</span>
@@ -152,12 +164,12 @@
             </div>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card service-card">
             <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M4.75 0A1.75 1.75 0 0 0 3 1.75v12.5C3 15.216 3.784 16 4.75 16h6.5A1.75 1.75 0 0 0 13 14.25V1.75A1.75 1.75 0 0 0 11.25 0ZM4.5 1.75a.25.25 0 0 1 .25-.25h6.5a.25.25 0 0 1 .25.25v10.5h-7Zm0 12h7v.5a.25.25 0 0 1-.25.25h-6.5a.25.25 0 0 1-.25-.25Z"/></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
             </div>
-            <h3 class="case-title">Mobile Applications</h3>
-            <p class="case-desc">Cross-platform iOS &amp; Android apps with smooth native UX, offline-first sync, and store-ready releases.</p>
+            <h3 class="case-title">Cross-Platform Mobile</h3>
+            <p class="case-desc">Smooth iOS and Android applications with native hardware integration, offline-first state, and store-ready release pipelines.</p>
             <div class="cap-pills">
               <span class="cap-pill">React Native</span>
               <span class="cap-pill">Flutter</span>
@@ -165,115 +177,70 @@
             </div>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card service-card">
             <div class="cap-icon" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354Z"/></svg>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 0 1 1.5-7.7A5.5 5.5 0 0 1 16.5 5a4.5 4.5 0 0 1 3 8.2"/><path d="M12 12v9m-3-3 3 3 3-3"/></svg>
             </div>
-            <h3 class="case-title">APIs, Cloud &amp; DevOps</h3>
-            <p class="case-desc">Resilient microservices, relational/cache data layers, and automated containerized cloud deployments.</p>
+            <h3 class="case-title">APIs, Data &amp; Cloud</h3>
+            <p class="case-desc">Scalable REST/GraphQL microservices, PostgreSQL &amp; Redis optimization, and zero-downtime Docker/Kubernetes deployments.</p>
             <div class="cap-pills">
               <span class="cap-pill">Node.js</span>
               <span class="cap-pill">FastAPI</span>
               <span class="cap-pill">Docker</span>
-              <span class="cap-pill">K8s · AWS</span>
+              <span class="cap-pill">AWS · K8s</span>
             </div>
           </article>
         </div>
-
-        <div class="process-strip">
-          <div class="process-step">
-            <span class="process-num">01</span>
-            <div>
-              <strong style="font-size: var(--text-sm);">Discovery &amp; Architecture</strong>
-              <p class="card-subtitle">Clear scope, system design, data model &amp; milestone roadmap.</p>
-            </div>
-          </div>
-          <div class="process-step">
-            <span class="process-num">02</span>
-            <div>
-              <strong style="font-size: var(--text-sm);">Rapid Sprint Delivery</strong>
-              <p class="card-subtitle">Clean, typed PRs with live staging previews every milestone.</p>
-            </div>
-          </div>
-          <div class="process-step">
-            <span class="process-num">03</span>
-            <div>
-              <strong style="font-size: var(--text-sm);">Production &amp; Handoff</strong>
-              <p class="card-subtitle">Performance tuning, CI/CD automation &amp; thorough documentation.</p>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <!-- Section 4: Live GitHub Explorer -->
-      <section id="github-live" class="section-block" data-animate="reveal" aria-labelledby="gh-heading">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">03 · Live GitHub Telemetry</span>
-            <h2 id="gh-heading" class="section-title">Interactive GitHub Explorer</h2>
-          </div>
-          <p class="section-desc">Real-time contributions, language breakdown, searchable repositories, and commit timeline.</p>
-        </div>
-
-        <div class="tabs-header">
-          <div id="profile-tablist" class="tablist-scroller" role="tablist" aria-label="GitHub Explorer sections">
-            <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" tabindex="0" class="tab-btn">
-              Contributions &amp; Languages
-            </button>
-            <button type="button" role="tab" id="tab-repositories" data-tab="repositories" aria-selected="false" tabindex="-1" class="tab-btn">
-              Repositories
-              <span id="repo-tab-count" class="tab-count">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-activity" data-tab="activity" aria-selected="false" tabindex="-1" class="tab-btn">
-              Activity
-              <span id="activity-tab-count" class="tab-count">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-readme" data-tab="readme" aria-selected="false" tabindex="-1" class="tab-btn">
-              README.md
-            </button>
-          </div>
-        </div>
-
-        <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
-          <div id="overview-content" class="tab-panel-inner">
-            <div class="card"><div class="skeleton" style="height: 12rem;"></div></div>
-          </div>
-        </div>
-
-        <div role="tabpanel" id="panel-repositories" aria-labelledby="tab-repositories" hidden="until-found">
-          <div id="repositories-content" class="tab-panel-inner"></div>
-        </div>
-
-        <div role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden="until-found">
-          <div id="activity-content" class="tab-panel-inner"></div>
-        </div>
-
-        <div role="tabpanel" id="panel-readme" aria-labelledby="tab-readme" hidden="until-found">
-          <div id="readme-content" class="tab-panel-inner"></div>
-        </div>
-      </section>
-
-      <!-- Section 5: Technical Arsenal -->
+      <!-- 4. Technical Arsenal -->
       <section id="stack" class="section-block" data-animate="reveal" aria-labelledby="stack-heading">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">04 · Technical Arsenal</span>
-            <h2 id="stack-heading" class="section-title">Tools &amp; Technologies</h2>
+            <span class="section-eyebrow">03 · Technical Arsenal</span>
+            <h2 id="stack-heading" class="section-title">Stack &amp; Ecosystem</h2>
           </div>
-          <p class="section-desc">Filter across languages, frontend, backend, mobile, databases, and cloud infrastructure.</p>
+          <p class="section-desc">Interactive filter across languages, frameworks, mobile, databases, and cloud tooling.</p>
         </div>
         <div id="stack-container" class="bento-card"></div>
       </section>
 
-      <!-- Section 6: Contact CTA -->
+      <!-- 5. Process -->
+      <section id="process" class="section-block" data-animate="reveal" aria-labelledby="process-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">04 · Engagement Model</span>
+            <h2 id="process-heading" class="section-title">How We Go From Idea to Production</h2>
+          </div>
+        </div>
+        <div class="process-strip">
+          <div class="bento-card process-card">
+            <span class="process-num">01</span>
+            <h3 class="case-title" style="font-size: 1.05rem;">Discovery &amp; Architecture</h3>
+            <p class="case-desc">Define clear product scope, database schema, API contracts, and UI wireframes before writing a single line of code.</p>
+          </div>
+          <div class="bento-card process-card">
+            <span class="process-num">02</span>
+            <h3 class="case-title" style="font-size: 1.05rem;">Iterative Sprint Delivery</h3>
+            <p class="case-desc">Weekly milestones with live staging previews, clean typed codebases, and transparent communication.</p>
+          </div>
+          <div class="bento-card process-card">
+            <span class="process-num">03</span>
+            <h3 class="case-title" style="font-size: 1.05rem;">Launch, Scale &amp; Handoff</h3>
+            <p class="case-desc">Performance tuning, CI/CD pipelines, monitoring, and full documentation for effortless team handoff.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Contact CTA -->
       <section id="contact" class="section-block" data-animate="reveal" aria-labelledby="contact-heading">
         <div class="bento-card contact-cta">
-          <span class="section-eyebrow">05 · Let's Collaborate</span>
-          <h2 id="contact-heading" class="section-title">Ready to build something fast and reliable?</h2>
-          <p class="section-desc">Open for full-time engineering roles, freelance product builds, and open-source collaboration.</p>
+          <span class="section-eyebrow">05 · Start a Conversation</span>
+          <h2 id="contact-heading" class="section-title">Have a product or role in mind?</h2>
+          <p class="section-desc">Available for freelance product builds, technical consulting, and full-time engineering roles.</p>
           <div class="hero-cta-row">
             <a href="mailto:nkalam.ind@gmail.com" class="btn btn-primary btn-lg">Email nkalam.ind@gmail.com</a>
-            <button type="button" id="copy-email-btn" class="btn btn-lg">Copy Email</button>
+            <button type="button" id="copy-email-btn" class="btn btn-lg">Copy Email Address</button>
           </div>
           <div class="social-row">
             <a href="https://nkalam.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Portfolio</a>
@@ -289,15 +256,29 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Nk Alam · Built with GSAP, Lenis, live GitHub REST &amp; Contributions APIs</span>
+        <span>© 2026 Nk Alam · ProCody Studios</span>
         <div class="footer-links">
-          <a href="#hero">Back to top</a>
-          <a href="https://github.com/nk-alam/nk-alam" target="_blank" rel="noopener noreferrer">Source Repo</a>
+          <a href="#hero">Top</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
           <a href="mailto:nkalam.ind@gmail.com">nkalam.ind@gmail.com</a>
         </div>
       </div>
     </footer>
   </div>
+
+  <!-- Case Study Detail Modal -->
+  <dialog id="case-modal" class="app-dialog dialog-sm" aria-labelledby="case-modal-title">
+    <div class="dialog-head">
+      <h2 id="case-modal-title" class="card-title">Project Details</h2>
+      <button type="button" id="case-modal-close" class="icon-btn" aria-label="Close project details">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/>
+        </svg>
+      </button>
+    </div>
+    <div id="case-modal-body" class="dialog-body"></div>
+  </dialog>
 
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-container" class="toast-container"></div>

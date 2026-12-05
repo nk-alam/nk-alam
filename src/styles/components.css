@@ -220,6 +220,99 @@
   flex-shrink: 0;
 }
 
+/* Hero Studio Card & Metrics */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-muted);
+}
+
+.metric-item {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.metric-item strong {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.metric-item span {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.studio-card {
+  display: grid;
+  gap: 1rem;
+  background:
+    radial-gradient(circle at 90% 10%, var(--accent-violet-soft), transparent 55%),
+    radial-gradient(circle at 10% 90%, var(--accent-emerald-soft), transparent 55%),
+    var(--bg-surface);
+}
+
+.studio-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.studio-avatar {
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: var(--radius-lg);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent-emerald), var(--accent-primary));
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.studio-name {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.studio-role {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.studio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.process-card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.case-highlights {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
 .telemetry-code {
   margin: 0;
   padding: 0.85rem 1rem;
