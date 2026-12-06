@@ -4,20 +4,20 @@
   <!-- Left Panel: Engineering Snapshot -->
   <g transform="translate(28, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="0" y="16" fill="#39d353" font-size="13.5" font-weight="700" letter-spacing="0.5">LIVE ENGINEERING SNAPSHOT</text>
-    <text x="0" y="34" fill="#7d8590" font-size="11.5">@nk-alam · Synced 2026-12-05</text>
+    <text x="0" y="34" fill="#7d8590" font-size="11.5">@nk-alam · Synced 2026-12-06</text>
 
     <g transform="translate(0, 52)">
       <rect x="0" y="0" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
       <text x="14" y="23" fill="#9198a1" font-size="11" font-weight="600">PUBLIC REPOS</text>
-      <text x="14" y="50" fill="#f0f6fc" font-size="24" font-weight="800">22</text>
+      <text x="14" y="50" fill="#f0f6fc" font-size="24" font-weight="800">20</text>
 
       <rect x="184" y="0" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
       <text x="198" y="23" fill="#9198a1" font-size="11" font-weight="600">CONTRIBUTIONS (12M)</text>
-      <text x="198" y="50" fill="#39d353" font-size="24" font-weight="800">275</text>
+      <text x="198" y="50" fill="#39d353" font-size="24" font-weight="800">241</text>
 
       <rect x="0" y="78" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
       <text x="14" y="101" fill="#9198a1" font-size="11" font-weight="600">LIVE DEPLOYMENTS</text>
-      <text x="14" y="128" fill="#58a6ff" font-size="24" font-weight="800">8</text>
+      <text x="14" y="128" fill="#58a6ff" font-size="24" font-weight="800">7</text>
 
       <rect x="184" y="78" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
       <text x="198" y="101" fill="#9198a1" font-size="11" font-weight="600">STARS / FOLLOWERS</text>
@@ -31,13 +31,13 @@
   <!-- Right Panel: Top Languages + 26w Velocity -->
   <g transform="translate(454, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="0" y="16" fill="#58a6ff" font-size="13.5" font-weight="700" letter-spacing="0.5">TOP LANGUAGES (SOURCE REPOS)</text>
-    <text x="0" y="34" fill="#7d8590" font-size="11.5">Computed across 19 non-fork repositories</text>
+    <text x="0" y="34" fill="#7d8590" font-size="11.5">Computed across 18 non-fork repositories</text>
 
     <g transform="translate(0, 54)">
-      <rect x="0" y="0" width="154" height="10" rx="2" fill="#3178c6"/>
-      <rect x="154" y="0" width="86" height="10" rx="2" fill="#4F5D95"/>
-      <rect x="240" y="0" width="51" height="10" rx="2" fill="#f1e05a"/>
-      <rect x="291" y="0" width="17" height="10" rx="2" fill="#A97BFF"/>
+      <rect x="0" y="0" width="163" height="10" rx="2" fill="#3178c6"/>
+      <rect x="163" y="0" width="91" height="10" rx="2" fill="#4F5D95"/>
+      <rect x="254" y="0" width="36" height="10" rx="2" fill="#f1e05a"/>
+      <rect x="290" y="0" width="18" height="10" rx="2" fill="#A97BFF"/>
       <rect x="308" y="0" width="18" height="10" rx="2" fill="#e34c26"/>
     </g>
 
@@ -46,33 +46,33 @@
       <g transform="translate(0, 0)">
         <circle cx="5" cy="7" r="5" fill="#3178c6"/>
         <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">TypeScript</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">47.4% (9 repos)</text>
+        <text x="16" y="25" fill="#9198a1" font-size="11">50.0% (9 repos)</text>
       </g>
       <g transform="translate(168, 0)">
         <circle cx="5" cy="7" r="5" fill="#4F5D95"/>
         <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">PHP</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">26.3% (5 repos)</text>
+        <text x="16" y="25" fill="#9198a1" font-size="11">27.8% (5 repos)</text>
       </g>
       <g transform="translate(0, 34)">
         <circle cx="5" cy="7" r="5" fill="#f1e05a"/>
         <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">JavaScript</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">15.8% (3 repos)</text>
+        <text x="16" y="25" fill="#9198a1" font-size="11">11.1% (2 repos)</text>
       </g>
       <g transform="translate(168, 34)">
         <circle cx="5" cy="7" r="5" fill="#A97BFF"/>
         <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">Kotlin</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">5.3% (1 repo)</text>
+        <text x="16" y="25" fill="#9198a1" font-size="11">5.6% (1 repo)</text>
       </g>
       <g transform="translate(0, 68)">
         <circle cx="5" cy="7" r="5" fill="#e34c26"/>
         <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">HTML</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">5.3% (1 repo)</text>
+        <text x="16" y="25" fill="#9198a1" font-size="11">5.6% (1 repo)</text>
       </g>
     </g>
 
     <text x="0" y="198" fill="#7d8590" font-size="11" font-weight="600">26-WEEK COMMIT VELOCITY</text>
     <g transform="translate(0, 206)">
-      <rect x="0" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="12" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="24" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="36" y="23" width="8" height="5" rx="2" fill="#26a641"/><rect x="48" y="21" width="8" height="7" rx="2" fill="#26a641"/><rect x="60" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="72" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="84" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="96" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="108" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="120" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="132" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="144" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="156" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="168" y="23" width="8" height="5" rx="2" fill="#26a641"/><rect x="180" y="16" width="8" height="12" rx="2" fill="#26a641"/><rect x="192" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="204" y="22" width="8" height="6" rx="2" fill="#26a641"/><rect x="216" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="228" y="24" width="8" height="4" rx="2" fill="#26a641"/><rect x="240" y="21" width="8" height="7" rx="2" fill="#26a641"/><rect x="252" y="24" width="8" height="4" rx="2" fill="#26a641"/><rect x="264" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="276" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="288" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="300" y="0" width="8" height="28" rx="2" fill="#39d353"/>
+      <rect x="0" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="12" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="24" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="36" y="24" width="8" height="4" rx="2" fill="#26a641"/><rect x="48" y="22" width="8" height="6" rx="2" fill="#26a641"/><rect x="60" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="72" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="84" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="96" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="108" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="120" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="132" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="144" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="156" y="24" width="8" height="4" rx="2" fill="#26a641"/><rect x="168" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="180" y="16" width="8" height="12" rx="2" fill="#26a641"/><rect x="192" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="204" y="22" width="8" height="6" rx="2" fill="#26a641"/><rect x="216" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="228" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="240" y="22" width="8" height="6" rx="2" fill="#26a641"/><rect x="252" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="264" y="25" width="8" height="3" rx="2" fill="#21262d"/><rect x="276" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="288" y="25" width="8" height="3" rx="2" fill="#26a641"/><rect x="300" y="0" width="8" height="28" rx="2" fill="#39d353"/>
     </g>
   </g>
 </svg>
