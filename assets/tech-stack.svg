@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-label="Nk Alam Tech Stack with Animated Icons">
+  <defs>
+    <linearGradient id="tsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0c1426"/>
+    </linearGradient>
+    <linearGradient id="tsSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tsClip"><rect width="1200" height="336" rx="18"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+      @keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 8s linear infinite; }
+      .bob { animation: bob 2.6s ease-in-out infinite; }
+      .br1 { animation: breathe 2.4s ease-in-out 0s infinite; }
+      .br2 { animation: breathe 2.4s ease-in-out 0.6s infinite; }
+      .br3 { animation: breathe 2.4s ease-in-out 1.2s infinite; }
+      .br4 { animation: breathe 2.4s ease-in-out 1.8s infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#tsClip)">
+    <rect width="1200" height="336" rx="18" fill="url(#tsBg)"/>
+    <rect x="-360" y="0" width="360" height="3" fill="url(#tsSweep)">
+      <animate attributeName="x" from="-360" to="1220" dur="6.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <text class="mono" x="34" y="34" font-size="11" font-weight="600" fill="#818cf8" letter-spacing="1.4">TOOLS &amp; TECHNOLOGIES</text>
+    <text class="sans" x="34" y="57" font-size="19" font-weight="700" fill="#f8fafc">Full-Stack, Systems &amp; Mobile Engineering Stack</text>
+
+    <!-- Card 1: Languages & Systems -->
+    <g transform="translate(34, 78)">
+      <rect width="556" height="106" rx="14" fill="#0f182c" stroke="#1e3a8a" stroke-width="1.1"/>
+      <rect x="20" y="0" width="516" height="2.8" rx="1.4" fill="#dea584" opacity="0.7"/>
+      <g transform="translate(18, 16)">
+        <g class="spin" fill="none" stroke="#dea584" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="9" cy="9" r="3"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.5 1.5M12.8 12.8l1.5 1.5M14.3 3.7l-1.5 1.5M5.2 12.8l-1.5 1.5"/>
+        </g>
+      </g>
+      <text class="sans" x="46" y="30" font-size="14" font-weight="700" fill="#f1f5f9">Languages &amp; Systems</text>
+      <text class="mono br1" x="538" y="30" text-anchor="end" font-size="10.5" fill="#dea584">CORE</text>
+      <rect x="18" y="50" width="72" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="32" cy="66" r="4" fill="#dea584"/><text class="sans" x="44" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Rust</text>
+      <rect x="96" y="50" width="101" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="110" cy="66" r="4" fill="#3178c6"/><text class="sans" x="122" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">TypeScript</text>
+      <rect x="203" y="50" width="99" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="217" cy="66" r="4" fill="#f1e05a"/><text class="sans" x="229" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">JavaScript</text>
+      <rect x="308" y="50" width="81" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="322" cy="66" r="4" fill="#3776ab"/><text class="sans" x="334" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Python</text>
+      <rect x="395" y="50" width="75" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="409" cy="66" r="4" fill="#a78bfa"/><text class="sans" x="421" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Kotlin</text>
+      <rect x="476" y="50" width="62" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="490" cy="66" r="4" fill="#6c7bbf"/><text class="sans" x="502" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">PHP</text>
+    </g>
+
+    <!-- Card 2: Frontend & Mobile -->
+    <g transform="translate(610, 78)">
+      <rect width="556" height="106" rx="14" fill="#0f182c" stroke="#312e81" stroke-width="1.1"/>
+      <rect x="20" y="0" width="516" height="2.8" rx="1.4" fill="#60a5fa" opacity="0.7"/>
+      <g transform="translate(18, 16)">
+        <g class="spin" fill="none" stroke="#60a5fa" stroke-width="1.5">
+          <ellipse cx="9" cy="9" rx="8" ry="3.4"/>
+          <ellipse cx="9" cy="9" rx="8" ry="3.4" transform="rotate(60 9 9)"/>
+          <ellipse cx="9" cy="9" rx="8" ry="3.4" transform="rotate(120 9 9)"/>
+          <circle cx="9" cy="9" r="1.5" fill="#38bdf8" stroke="none"/>
+        </g>
+      </g>
+      <text class="sans" x="46" y="30" font-size="14" font-weight="700" fill="#f1f5f9">Frontend &amp; Mobile</text>
+      <text class="mono br2" x="538" y="30" text-anchor="end" font-size="10.5" fill="#60a5fa">UI / UX</text>
+      <rect x="18" y="50" width="80" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="32" cy="66" r="4" fill="#61dafb"/><text class="sans" x="44" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">React</text>
+      <rect x="104" y="50" width="90" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="118" cy="66" r="4" fill="#e2e8f0"/><text class="sans" x="130" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Next.js</text>
+      <rect x="200" y="50" width="92" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="214" cy="66" r="4" fill="#38bdf8"/><text class="sans" x="226" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Tailwind</text>
+      <rect x="298" y="50" width="72" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="312" cy="66" r="4" fill="#93c5fd"/><text class="sans" x="324" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">iced</text>
+      <rect x="376" y="50" width="86" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="390" cy="66" r="4" fill="#54c5f8"/><text class="sans" x="402" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Flutter</text>
+      <rect x="468" y="50" width="70" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="482" cy="66" r="4" fill="#42b883"/><text class="sans" x="494" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Vue</text>
+    </g>
+
+    <!-- Card 3: Backend & Data -->
+    <g transform="translate(34, 200)">
+      <rect width="556" height="106" rx="14" fill="#0f182c" stroke="#0c4a6e" stroke-width="1.1"/>
+      <rect x="20" y="0" width="516" height="2.8" rx="1.4" fill="#38bdf8" opacity="0.7"/>
+      <g transform="translate(18, 16)">
+        <g class="bob" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round">
+          <ellipse cx="9" cy="4.5" rx="6.5" ry="2.6"/>
+          <path d="M2.5 4.5v9c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-9"/>
+          <path d="M2.5 9c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6"/>
+        </g>
+      </g>
+      <text class="sans" x="46" y="30" font-size="14" font-weight="700" fill="#f1f5f9">Backend &amp; Databases</text>
+      <text class="mono br3" x="538" y="30" text-anchor="end" font-size="10.5" fill="#38bdf8">APIs</text>
+      <rect x="18" y="50" width="80" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="32" cy="66" r="4" fill="#5fa04e"/><text class="sans" x="44" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Node.js</text>
+      <rect x="104" y="50" width="76" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="118" cy="66" r="4" fill="#009688"/><text class="sans" x="130" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">FastAPI</text>
+      <rect x="186" y="50" width="99" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="200" cy="66" r="4" fill="#336791"/><text class="sans" x="212" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">PostgreSQL</text>
+      <rect x="291" y="50" width="92" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="305" cy="66" r="4" fill="#47a248"/><text class="sans" x="317" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">MongoDB</text>
+      <rect x="389" y="50" width="66" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="403" cy="66" r="4" fill="#ef4444"/><text class="sans" x="415" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Redis</text>
+      <rect x="461" y="50" width="77" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="475" cy="66" r="4" fill="#f59e0b"/><text class="sans" x="487" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">MySQL</text>
+    </g>
+
+    <!-- Card 4: Cloud, DevOps & Tooling -->
+    <g transform="translate(610, 200)">
+      <rect width="556" height="106" rx="14" fill="#0f182c" stroke="#065f46" stroke-width="1.1"/>
+      <rect x="20" y="0" width="516" height="2.8" rx="1.4" fill="#34d399" opacity="0.7"/>
+      <g transform="translate(18, 16)">
+        <g class="bob" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 14H5a3.5 3.5 0 0 1-.5-7A5 5 0 0 1 14.3 8.2a2.9 2.9 0 0 1 .2 5.8z"/>
+        </g>
+      </g>
+      <text class="sans" x="46" y="30" font-size="14" font-weight="700" fill="#f1f5f9">Cloud, DevOps &amp; Tooling</text>
+      <text class="mono br4" x="538" y="30" text-anchor="end" font-size="10.5" fill="#34d399">INFRA</text>
+      <rect x="18" y="50" width="80" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="32" cy="66" r="4" fill="#2496ed"/><text class="sans" x="44" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Docker</text>
+      <rect x="104" y="50" width="102" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="118" cy="66" r="4" fill="#326ce5"/><text class="sans" x="130" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Kubernetes</text>
+      <rect x="212" y="50" width="66" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="226" cy="66" r="4" fill="#ff9900"/><text class="sans" x="238" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">AWS</text>
+      <rect x="284" y="50" width="94" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="298" cy="66" r="4" fill="#e2e8f0"/><text class="sans" x="310" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">GitHub CI</text>
+      <rect x="384" y="50" width="70" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="398" cy="66" r="4" fill="#fcc624"/><text class="sans" x="410" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Linux</text>
+      <rect x="460" y="50" width="78" height="32" rx="8" fill="#13203a" stroke="#24375a" stroke-width="1"/><circle cx="474" cy="66" r="4" fill="#009639"/><text class="sans" x="486" y="70.5" font-size="12.2" font-weight="600" fill="#e2e8f0">Nginx</text>
+    </g>
+
+    <text class="mono" x="600" y="324" text-anchor="middle" font-size="10.8" fill="#64748b">Also working with: Java · C · GraphQL · Express · Firebase · GCP · Azure · Vercel · Git · Figma</text>
+  </g>
+  <rect x="0.6" y="0.6" width="1198.8" height="334.8" rx="17.4" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+</svg>

@@ -1,4 +1,5 @@
 // Generates assets/github-stats.svg and assets/featured-work.svg from live GitHub APIs
+// Run daily by .github/workflows/update-stats.yml
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -8,37 +9,46 @@ const TOKEN = process.env.GITHUB_TOKEN || '';
 const LANG_COLORS = {
   TypeScript: '#3178c6',
   JavaScript: '#f1e05a',
-  Kotlin: '#A97BFF',
-  PHP: '#4F5D95',
-  Python: '#3572A5',
+  Rust: '#dea584',
+  Kotlin: '#a78bfa',
+  PHP: '#6c7bbf',
+  Python: '#3572a5',
   HTML: '#e34c26',
   CSS: '#563d7c',
-  C: '#555555',
+  C: '#94a3b8',
   Java: '#b07219',
-  Dart: '#00B4AB',
-  Shell: '#89e051',
+  Dart: '#00b4ab',
+  Shell: '#34d399',
 };
 
 const FEATURED_SPECS = [
   {
+    name: 'ktool',
+    tag: 'Rust · v2.0.1',
+    accent: '#38bdf8',
+    icon: 'wrench',
+    summary: 'Open-source cross-platform iOS IPA installer, signer & dynamic Apps Store with CLI.',
+  },
+  {
     name: 'Inputy',
-    tag: 'npm package',
-    summary: 'Lightweight, accessible React input component with built-in formatters & strict TS types.',
+    tag: 'TypeScript · npm',
+    accent: '#818cf8',
+    icon: 'code',
+    summary: 'Lightweight, accessible React input component with built-in formatters & strict types.',
+  },
+  {
+    name: 'Installer',
+    tag: 'Kotlin · Android',
+    accent: '#a78bfa',
+    icon: 'download',
+    summary: 'Native Android package installer utility engineered for fast on-device workflows.',
   },
   {
     name: 'waste',
-    tag: 'Full-Stack Suite',
-    summary: 'Smart waste management platform with Next.js dashboard, REST API & docs portal.',
-  },
-  {
-    name: 'advanced-portfolio',
-    tag: 'Live on Vercel',
-    summary: 'Modern interactive engineering portfolio built for Core Web Vitals & responsive UX.',
-  },
-  {
-    name: 'nanimade-complete-suite',
-    tag: 'E-Commerce',
-    summary: 'Custom WooCommerce & Elementor addon suite with mobile navigation architecture.',
+    tag: 'Full-Stack',
+    accent: '#34d399',
+    icon: 'globe',
+    summary: 'Smart waste management platform with Next.js dashboard, REST API & documentation.',
   },
 ];
 
@@ -51,7 +61,10 @@ function esc(str) {
 }
 
 async function fetchJson(url) {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'nk-alam-profile-stats' };
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'nk-alam-profile-stats',
+  };
   if (TOKEN && url.includes('api.github.com')) {
     headers.Authorization = `Bearer ${TOKEN}`;
   }
@@ -60,7 +73,7 @@ async function fetchJson(url) {
   return res.json();
 }
 
-function wrapTwoLines(text, maxLen = 44) {
+function wrapTwoLines(text, maxLen = 48) {
   const words = text.split(/\s+/);
   let line1 = '';
   let line2 = '';
@@ -74,17 +87,52 @@ function wrapTwoLines(text, maxLen = 44) {
   return [line1, line2];
 }
 
-function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear, sortedLangs, totalLangRepos, contribList }) {
-  const barWidth = 326;
+function animatedProjectIcon(kind, color) {
+  if (kind === 'wrench') {
+    return `<g class="iconSpin" stroke="${color}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+        <path d="M3 7l9 5 9-5M12 12v10"/>
+      </g>`;
+  }
+  if (kind === 'code') {
+    return `<g stroke="${color}" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="8 7 3 12 8 17"/>
+        <polyline points="16 7 21 12 16 17"/>
+        <line class="iconBlink" x1="14" y1="5" x2="10" y2="19"/>
+      </g>`;
+  }
+  if (kind === 'download') {
+    return `<g stroke="${color}" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="iconBounce"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/></g>
+        <path d="M4 19h16"/>
+      </g>`;
+  }
+  return `<g stroke="${color}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse class="iconPulse" cx="12" cy="12" rx="4" ry="9"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+    </g>`;
+}
+
+function buildStatsSvg({
+  user,
+  nonForks,
+  totalStars,
+  contribLastYear,
+  sortedLangs,
+  totalLangRepos,
+  contribList,
+}) {
+  const barWidth = 510;
   let offsetX = 0;
   const barSegments = sortedLangs
     .map(([lang, count], idx) => {
       const w =
         idx === sortedLangs.length - 1
-          ? Math.max(4, barWidth - offsetX)
-          : Math.max(6, Math.round((count / totalLangRepos) * barWidth));
-      const color = LANG_COLORS[lang] || '#8b949e';
-      const rect = `<rect x="${offsetX}" y="0" width="${w}" height="10" rx="2" fill="${color}"/>`;
+          ? Math.max(8, barWidth - offsetX)
+          : Math.max(12, Math.round((count / totalLangRepos) * barWidth));
+      const color = LANG_COLORS[lang] || '#94a3b8';
+      const rect = `<rect x="${offsetX}" y="0" width="${Math.max(4, w - 2)}" height="12" rx="4" fill="${color}"/>`;
       offsetX += w;
       return rect;
     })
@@ -93,88 +141,148 @@ function buildStatsSvg({ user, nonForks, totalStars, liveDemos, contribLastYear,
   const langRows = sortedLangs
     .map(([lang, count], idx) => {
       const pct = ((count / totalLangRepos) * 100).toFixed(1);
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = col * 168;
-      const y = row * 34;
-      const color = LANG_COLORS[lang] || '#8b949e';
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const x = col * 174;
+      const y = row * 40;
+      const color = LANG_COLORS[lang] || '#94a3b8';
       return `
       <g transform="translate(${x}, ${y})">
-        <circle cx="5" cy="7" r="5" fill="${color}"/>
-        <text x="16" y="11" fill="#e6edf3" font-size="13" font-weight="600">${esc(lang)}</text>
-        <text x="16" y="25" fill="#9198a1" font-size="11">${pct}% (${count} repo${count === 1 ? '' : 's'})</text>
+        <circle cx="6" cy="10" r="5" fill="${color}"/>
+        <text x="18" y="14" fill="#f1f5f9" font-size="13.5" font-weight="600">${esc(lang)}</text>
+        <text x="18" y="29" fill="#94a3b8" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${pct}% · ${count} repo${count === 1 ? '' : 's'}</text>
       </g>`;
     })
     .join('');
 
-  // Build 26-week (182 days) mini activity spark-bars from real contributions
-  const recentDays = (contribList || []).slice(-182);
+  // 30-week commit velocity bars
+  const recentDays = (contribList || []).slice(-210);
   const weeklyTotals = [];
   for (let i = 0; i < recentDays.length; i += 7) {
     const sum = recentDays.slice(i, i + 7).reduce((acc, d) => acc + (d.count || 0), 0);
     weeklyTotals.push(sum);
   }
+  while (weeklyTotals.length < 30) weeklyTotals.unshift(0);
   const maxWeek = Math.max(1, ...weeklyTotals);
   const sparkBars = weeklyTotals
+    .slice(-30)
     .map((val, idx) => {
-      const h = Math.max(3, Math.round((val / maxWeek) * 28));
-      const x = idx * 12;
-      const y = 28 - h;
-      const color = val === 0 ? '#21262d' : val > maxWeek * 0.6 ? '#39d353' : '#26a641';
-      return `<rect x="${x}" y="${y}" width="8" height="${h}" rx="2" fill="${color}"/>`;
+      const h = Math.max(4, Math.round((val / maxWeek) * 34));
+      const x = idx * 17;
+      const y = 34 - h;
+      const color =
+        val === 0
+          ? '#1e293b'
+          : val > maxWeek * 0.65
+            ? '#34d399'
+            : val > maxWeek * 0.3
+              ? '#38bdf8'
+              : '#2563eb';
+      const delay = (idx * 0.08).toFixed(2);
+      return `<rect class="${val > 0 ? 'spark' : ''}" style="animation-delay:${delay}s" x="${x}" y="${y}" width="11" height="${h}" rx="3" fill="${color}"/>`;
     })
     .join('');
 
   const updatedDate = new Date().toISOString().slice(0, 10);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" role="img" aria-label="Live GitHub engineering statistics for ${esc(USERNAME)}">
-  <rect width="840" height="280" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Live GitHub engineering statistics for ${esc(USERNAME)}">
+  <defs>
+    <linearGradient id="gsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0d1527"/>
+    </linearGradient>
+    <linearGradient id="gsSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="gsClip"><rect width="1200" height="300" rx="18"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes sparkGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      .live { animation: pulseDot 2.2s ease-in-out infinite; }
+      .spark { animation: sparkGlow 3.2s ease-in-out infinite; }
+    </style>
+  </defs>
 
-  <!-- Left Panel: Engineering Snapshot -->
-  <g transform="translate(28, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="0" y="16" fill="#39d353" font-size="13.5" font-weight="700" letter-spacing="0.5">LIVE ENGINEERING SNAPSHOT</text>
-    <text x="0" y="34" fill="#7d8590" font-size="11.5">@${esc(user.login)} · Synced ${updatedDate}</text>
+  <g clip-path="url(#gsClip)">
+    <rect width="1200" height="300" rx="18" fill="url(#gsBg)"/>
+    <rect x="-360" y="0" width="360" height="3" fill="url(#gsSweep)">
+      <animate attributeName="x" from="-360" to="1220" dur="6.4s" repeatCount="indefinite"/>
+    </rect>
 
-    <g transform="translate(0, 52)">
-      <rect x="0" y="0" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
-      <text x="14" y="23" fill="#9198a1" font-size="11" font-weight="600">PUBLIC REPOS</text>
-      <text x="14" y="50" fill="#f0f6fc" font-size="24" font-weight="800">${user.public_repos}</text>
+    <!-- Left Panel: KPI Telemetry -->
+    <g transform="translate(34, 28)">
+      <circle class="live" cx="6" cy="9" r="4.2" fill="#34d399"/>
+      <text class="mono" x="18" y="13" fill="#34d399" font-size="11.5" font-weight="600" letter-spacing="1.2">LIVE ENGINEERING TELEMETRY</text>
+      <text class="sans" x="0" y="38" fill="#f8fafc" font-size="19" font-weight="700">@${esc(user.login)} · Snapshot</text>
+      <text class="mono" x="0" y="56" fill="#64748b" font-size="11">Synced automatically · ${updatedDate}</text>
 
-      <rect x="184" y="0" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
-      <text x="198" y="23" fill="#9198a1" font-size="11" font-weight="600">CONTRIBUTIONS (12M)</text>
-      <text x="198" y="50" fill="#39d353" font-size="24" font-weight="800">${contribLastYear}</text>
+      <g transform="translate(0, 76)">
+        <!-- Card 1: Public Repos -->
+        <rect x="0" y="0" width="256" height="84" rx="14" fill="#0f182c" stroke="#1e3a8a"/>
+        <rect x="16" y="16" width="34" height="34" rx="9" fill="#172554"/>
+        <g transform="translate(24, 24) scale(0.75)" stroke="#60a5fa" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </g>
+        <text class="mono" x="62" y="29" fill="#94a3b8" font-size="11" font-weight="600">PUBLIC REPOS</text>
+        <text class="sans" x="62" y="61" fill="#f8fafc" font-size="28" font-weight="800">${user.public_repos}</text>
 
-      <rect x="0" y="78" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
-      <text x="14" y="101" fill="#9198a1" font-size="11" font-weight="600">LIVE DEPLOYMENTS</text>
-      <text x="14" y="128" fill="#58a6ff" font-size="24" font-weight="800">${liveDemos}</text>
+        <!-- Card 2: 12M Contributions -->
+        <rect x="272" y="0" width="256" height="84" rx="14" fill="#0f182c" stroke="#065f46"/>
+        <rect x="288" y="16" width="34" height="34" rx="9" fill="#064e3b"/>
+        <g transform="translate(296, 24) scale(0.75)" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline class="live" points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </g>
+        <text class="mono" x="334" y="29" fill="#94a3b8" font-size="11" font-weight="600">CONTRIBUTIONS (12M)</text>
+        <text class="sans" x="334" y="61" fill="#34d399" font-size="28" font-weight="800">${contribLastYear}</text>
 
-      <rect x="184" y="78" width="172" height="66" rx="10" fill="#161b22" stroke="#21262d"/>
-      <text x="198" y="101" fill="#9198a1" font-size="11" font-weight="600">STARS / FOLLOWERS</text>
-      <text x="198" y="128" fill="#f0f6fc" font-size="24" font-weight="800">${totalStars} / ${user.followers}</text>
+        <!-- Card 3: Source Projects -->
+        <rect x="0" y="98" width="256" height="84" rx="14" fill="#0f182c" stroke="#3730a3"/>
+        <rect x="16" y="114" width="34" height="34" rx="9" fill="#1e1b4b"/>
+        <g transform="translate(24, 122) scale(0.75)" stroke="#a78bfa" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </g>
+        <text class="mono" x="62" y="127" fill="#94a3b8" font-size="11" font-weight="600">ORIGINAL REPOS</text>
+        <text class="sans" x="62" y="159" fill="#c4b5fd" font-size="28" font-weight="800">${nonForks.length}</text>
+
+        <!-- Card 4: Stars / Followers -->
+        <rect x="272" y="98" width="256" height="84" rx="14" fill="#0f182c" stroke="#0c4a6e"/>
+        <rect x="288" y="114" width="34" height="34" rx="9" fill="#082f49"/>
+        <g transform="translate(296, 122) scale(0.75)" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </g>
+        <text class="mono" x="334" y="127" fill="#94a3b8" font-size="11" font-weight="600">STARS / FOLLOWERS</text>
+        <text class="sans" x="334" y="159" fill="#7dd3fc" font-size="28" font-weight="800">${totalStars} / ${user.followers}</text>
+      </g>
+    </g>
+
+    <!-- Vertical Divider -->
+    <line x1="600" y1="30" x2="600" y2="270" stroke="#1e293b" stroke-width="1.2"/>
+
+    <!-- Right Panel: Top Languages + 30-week Velocity -->
+    <g transform="translate(636, 28)">
+      <text class="mono" x="0" y="13" fill="#38bdf8" font-size="11.5" font-weight="600" letter-spacing="1.2">TOP LANGUAGES (SOURCE REPOS)</text>
+      <text class="sans" x="0" y="38" fill="#f8fafc" font-size="19" font-weight="700">Primary Language Mix</text>
+      <text class="mono" x="0" y="56" fill="#64748b" font-size="11">Across ${nonForks.length} non-fork repositories</text>
+
+      <g transform="translate(0, 76)">
+        ${barSegments}
+      </g>
+
+      <g transform="translate(0, 108)">
+        ${langRows}
+      </g>
+
+      <text class="mono" x="0" y="206" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="0.8">30-WEEK COMMIT VELOCITY</text>
+      <g transform="translate(0, 214)">
+        ${sparkBars}
+      </g>
     </g>
   </g>
-
-  <!-- Divider -->
-  <line x1="420" y1="26" x2="420" y2="254" stroke="#21262d" stroke-width="1.2"/>
-
-  <!-- Right Panel: Top Languages + 26w Velocity -->
-  <g transform="translate(454, 26)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="0" y="16" fill="#58a6ff" font-size="13.5" font-weight="700" letter-spacing="0.5">TOP LANGUAGES (SOURCE REPOS)</text>
-    <text x="0" y="34" fill="#7d8590" font-size="11.5">Computed across ${nonForks.length} non-fork repositories</text>
-
-    <g transform="translate(0, 54)">
-      ${barSegments}
-    </g>
-
-    <g transform="translate(0, 82)">
-      ${langRows}
-    </g>
-
-    <text x="0" y="198" fill="#7d8590" font-size="11" font-weight="600">26-WEEK COMMIT VELOCITY</text>
-    <g transform="translate(0, 206)">
-      ${sparkBars}
-    </g>
-  </g>
+  <rect x="0.6" y="0.6" width="1198.8" height="298.8" rx="17.4" fill="none" stroke="#1e293b" stroke-width="1.2"/>
 </svg>
 `;
 }
@@ -183,58 +291,86 @@ function buildFeaturedSvg(repos) {
   const cards = FEATURED_SPECS.map((spec, idx) => {
     const repo = repos.find((r) => r.name.toLowerCase() === spec.name.toLowerCase());
     const lang = repo?.language || 'TypeScript';
-    const color = LANG_COLORS[lang] || '#58a6ff';
+    const color = LANG_COLORS[lang] || '#38bdf8';
     const stars = repo?.stargazers_count ?? 0;
     const forks = repo?.forks_count ?? 0;
 
     const col = idx % 2;
     const row = Math.floor(idx / 2);
-    const x = col * 428;
-    const y = row * 150;
-
-    const [line1, line2] = wrapTwoLines(spec.summary, 42);
+    const x = 34 + col * 576;
+    const y = 76 + row * 124;
+    const delay = (idx * 0.9).toFixed(2);
+    const [line1, line2] = wrapTwoLines(spec.summary, 48);
 
     return `
   <g transform="translate(${x}, ${y})">
-    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">${esc(spec.name)}</text>
-    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">${esc(spec.tag)}</text>
-    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">${esc(line1)}</text>
-    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">${esc(line2)}</text>
-    <circle cx="26" cy="110" r="5" fill="${color}"/>
-    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">${esc(lang)}</text>
-    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ ${stars}   ⑂ ${forks}</text>
+    <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
+    <rect class="topLit" style="animation-delay:${delay}s" x="22" y="0" width="512" height="2.8" rx="1.4" fill="${spec.accent}"/>
+    <rect x="18" y="22" width="44" height="44" rx="11" fill="#0b1324" stroke="${spec.accent}" stroke-opacity="0.45"/>
+    <g transform="translate(28, 32)">
+      ${animatedProjectIcon(spec.icon, spec.accent)}
+    </g>
+    <text class="sans" x="78" y="39" fill="#f8fafc" font-size="18" font-weight="700">${esc(spec.name)}</text>
+    <rect x="412" y="22" width="126" height="24" rx="12" fill="#0b1324" stroke="${spec.accent}" stroke-opacity="0.48"/>
+    <text class="mono" x="475" y="38" text-anchor="middle" fill="${spec.accent}" font-size="10.5" font-weight="600">${esc(spec.tag)}</text>
+    <text class="sans" x="78" y="61" fill="#94a3b8" font-size="12.8">${esc(line1)}</text>
+    <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">${esc(line2)}</text>
+    <circle cx="84" cy="95" r="4.5" fill="${color}"/>
+    <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">${esc(lang)}</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ ${stars}   ⑂ ${forks}</text>
   </g>`;
   }).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-label="Featured Production Repositories for ${esc(USERNAME)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-label="Featured Open-Source Projects for ${esc(USERNAME)}">
+  <defs>
+    <linearGradient id="fwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0c1426"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes topSweep { 0%, 25%, 100% { opacity: 0.25; } 10% { opacity: 1; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      @keyframes softBounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2.5px); } }
+      @keyframes slowWobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+      .topLit { animation: topSweep 4.8s ease-in-out infinite; }
+      .iconBlink { animation: softPulse 1.6s ease-in-out infinite; }
+      .iconPulse { animation: softPulse 2.6s ease-in-out infinite; }
+      .iconBounce { animation: softBounce 1.8s ease-in-out infinite; }
+      .iconSpin { transform-origin: 12px 12px; animation: slowWobble 3.6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="336" rx="18" fill="url(#fwBg)" stroke="#1e293b" stroke-width="1.2"/>
+  <text class="mono" x="34" y="34" fill="#38bdf8" font-size="11" font-weight="600" letter-spacing="1.4">FEATURED OPEN-SOURCE WORK</text>
+  <text class="sans" x="34" y="57" fill="#f8fafc" font-size="19" font-weight="700">Selected Systems, Web &amp; Mobile Projects</text>
   ${cards}
 </svg>
 `;
 }
 
-const FALLBACK_USER = { login: 'nk-alam', public_repos: 22, followers: 2 };
+const FALLBACK_USER = { login: 'nk-alam', public_repos: 21, followers: 2 };
 const FALLBACK_REPOS = [
-  { name: 'nk-alam', language: 'JavaScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://nkalam.vercel.app' },
-  { name: 'Installer', language: 'Kotlin', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'waste', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://waste-bwu.vercel.app' },
-  { name: 'waste-doc', language: 'HTML', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://waste-doc.vercel.app' },
-  { name: 'waste_management', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://waste-management-beige.vercel.app' },
-  { name: 'waste-api', language: 'JavaScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://waste-api-ashen.vercel.app' },
-  { name: 'smart-waste', language: 'JavaScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'QBrain-v3', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'nanimade-complete-suite', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'custom-woo-elementor-addon', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'mobile-bottom-menu-pro', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'nanimade-gp-child-theme', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'e-commerce', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'advanced-portfolio', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://nkalam.vercel.app' },
-  { name: 'portfolio', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://nkalam.vercel.app' },
-  { name: 'pickbazar-admin', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'pickbazar-frontend', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'pickbazar-api', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0, homepage: null },
-  { name: 'Inputy', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0, homepage: 'https://www.npmjs.com/package/inputy' },
+  { name: 'ktool', language: 'Rust', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'Inputy', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'Installer', language: 'Kotlin', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'waste', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'waste-doc', language: 'HTML', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'waste_management', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'smart-waste', language: 'JavaScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'QBrain-v3', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'nanimade-complete-suite', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'custom-woo-elementor-addon', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'mobile-bottom-menu-pro', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'nanimade-gp-child-theme', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'e-commerce', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'advanced-portfolio', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'portfolio', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'pickbazar-admin', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'pickbazar-frontend', language: 'TypeScript', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'pickbazar-api', language: 'PHP', fork: false, stargazers_count: 0, forks_count: 0 },
+  { name: 'nk-alam', language: 'JavaScript', fork: false, stargazers_count: 0, forks_count: 0 },
 ];
 
 async function main() {
@@ -246,7 +382,6 @@ async function main() {
 
   const nonForks = repos.filter((r) => !r.fork);
   const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-  const liveDemos = repos.filter((r) => r.homepage && r.homepage.startsWith('http')).length;
   const contribLastYear = contrib?.total?.lastYear ?? 0;
 
   const langCounts = {};
@@ -260,17 +395,17 @@ async function main() {
     user,
     nonForks,
     totalStars,
-    liveDemos,
     contribLastYear,
     sortedLangs,
     totalLangRepos,
-    contribList: contrib?.contributions || [],
+    contribList: contrib?.contributions ?? [],
   });
   const featuredSvg = buildFeaturedSvg(repos);
 
+  await fs.mkdir(path.resolve('assets'), { recursive: true });
   await fs.writeFile(path.resolve('assets/github-stats.svg'), statsSvg, 'utf8');
   await fs.writeFile(path.resolve('assets/featured-work.svg'), featuredSvg, 'utf8');
-  console.log(`Generated stats + featured SVGs (${user.public_repos} repos, ${contribLastYear} contributions)`);
+  console.log(`Generated assets/github-stats.svg & assets/featured-work.svg (${nonForks.length} source repos, ${contribLastYear} contribs)`);
 }
 
 main().catch((err) => {

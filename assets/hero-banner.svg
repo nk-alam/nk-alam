@@ -1,56 +1,190 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270" role="img" aria-label="Nk Alam — Full-Stack, Mobile & Cloud-Native Systems Engineer">
-  <!-- Solid dark obsidian card (no gradients/patterns for 100% GitHub + iOS compatibility) -->
-  <rect width="900" height="270" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="Nk Alam — Full-Stack and Systems Engineer at ProCody Studios">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#0b1328"/>
+      <stop offset="100%" stop-color="#070d1b"/>
+    </linearGradient>
+    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#38bdf8"/>
+      <stop offset="68%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.5"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="cardClip"><rect width="1200" height="350" rx="22"/></clipPath>
+    <clipPath id="avatarClip"><circle cx="1008" cy="158" r="78"/></clipPath>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .chip { fill: #0f1a30; fill-opacity: 0.92; stroke: #24375a; stroke-width: 1; }
+      @keyframes driftA { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(32px,-16px) scale(1.08); } }
+      @keyframes driftB { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-26px,18px) scale(1.06); } }
+      @keyframes cursorBlink { 0%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+      @keyframes radar { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.3); opacity: 0; } }
+      @keyframes pulseFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+      .o1 { transform-origin: 200px 140px; animation: driftA 11s ease-in-out infinite; }
+      .o2 { transform-origin: 990px 150px; animation: driftB 13s ease-in-out infinite; }
+      .o3 { transform-origin: 600px 300px; animation: driftA 15s ease-in-out infinite reverse; }
+      .cursor { animation: cursorBlink 1.1s steps(1) infinite; }
+      .gearSpin { transform-box: fill-box; transform-origin: center; animation: spinSlow 7s linear infinite; }
+      .atomSpin { transform-box: fill-box; transform-origin: center; animation: spinSlow 9s linear infinite; }
+      .floatIc { animation: pulseFloat 2.4s ease-in-out infinite; }
+      .p1 { animation: twinkle 3.1s ease-in-out infinite; }
+      .p2 { animation: twinkle 4.2s ease-in-out 0.9s infinite; }
+      .p3 { animation: twinkle 2.7s ease-in-out 1.7s infinite; }
+      .r1 { transform-origin: 1008px 158px; animation: radar 3.6s ease-out infinite; }
+      .r2 { transform-origin: 1008px 158px; animation: radar 3.6s ease-out 1.8s infinite; }
+    </style>
+  </defs>
 
-  <!-- Subtle corner accent bars -->
-  <rect x="36" y="28" width="56" height="4" rx="2" fill="#39d353"/>
-  <rect x="98" y="28" width="32" height="4" rx="2" fill="#58a6ff"/>
-  <rect x="136" y="28" width="18" height="4" rx="2" fill="#bc8cff"/>
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="350" fill="url(#bg)"/>
+    <rect width="1200" height="350" fill="url(#dots)"/>
 
-  <!-- Availability pill -->
-  <rect x="36" y="46" width="290" height="28" rx="14" fill="#132a1c" stroke="#2ea043" stroke-width="1"/>
-  <circle cx="52" cy="60" r="4.5" fill="#39d353"/>
-  <text x="65" y="64" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">AVAILABLE FOR PROJECTS &amp; ROLES</text>
+    <!-- Breathing Aurora Orbs -->
+    <ellipse class="o1" cx="200" cy="140" rx="300" ry="200" fill="url(#orbBlue)"/>
+    <ellipse class="o2" cx="990" cy="150" rx="280" ry="210" fill="url(#orbCyan)"/>
+    <ellipse class="o3" cx="600" cy="300" rx="280" ry="150" fill="url(#orbEmerald)"/>
 
-  <!-- Main Name & Role -->
-  <text x="36" y="122" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800">Nk Alam</text>
-  <text x="36" y="154" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Full-Stack, Mobile &amp; Cloud Systems Engineer</text>
-  <text x="36" y="182" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">Building production SaaS, mobile apps &amp; APIs @ ProCody Studios</text>
+    <!-- Subtle Ambient Sheen -->
+    <g transform="rotate(-18 600 175)">
+      <rect x="-360" y="-200" width="220" height="820" fill="url(#sheen)">
+        <animate attributeName="x" from="-420" to="1650" dur="9.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
 
-  <!-- Capability pills -->
-  <g transform="translate(36, 208)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">
-    <rect x="0" y="0" width="128" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
-    <text x="14" y="19.5" fill="#e6edf3">Next.js · TS</text>
+    <!-- Micro-Particle Stars -->
+    <g>
+      <circle class="p1" cx="480" cy="52" r="1.5" fill="#7dd3fc"/>
+      <circle class="p2" cx="690" cy="38" r="1.3" fill="#a78bfa"/>
+      <circle class="p3" cx="810" cy="84" r="1.8" fill="#34d399"/>
+      <circle class="p1" cx="760" cy="242" r="1.4" fill="#60a5fa"/>
+      <circle class="p2" cx="56" cy="220" r="1.4" fill="#7dd3fc"/>
+      <circle class="p3" cx="1142" cy="60" r="1.6" fill="#a78bfa"/>
+    </g>
 
-    <rect x="138" y="0" width="132" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
-    <text x="152" y="19.5" fill="#e6edf3">Node · FastAPI</text>
+    <!-- Top & Bottom Energy Beams -->
+    <rect x="-420" y="0" width="420" height="3" fill="url(#beam)">
+      <animate attributeName="x" from="-420" to="1220" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1220" y="347" width="420" height="3" fill="url(#beam)" opacity="0.65">
+      <animate attributeName="x" from="1220" to="-420" dur="7.6s" repeatCount="indefinite"/>
+    </rect>
 
-    <rect x="280" y="0" width="138" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
-    <text x="294" y="19.5" fill="#e6edf3">Flutter · Kotlin</text>
+    <!-- Right-Side Real Avatar with Dual Orbital Rings & Traveling Satellites -->
+    <circle class="r1" cx="1008" cy="158" r="88" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
+    <circle class="r2" cx="1008" cy="158" r="88" fill="none" stroke="#34d399" stroke-width="1.1"/>
+    <g transform="translate(1008, 158)">
+      <circle r="112" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="5 9">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="34s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="92" fill="none" stroke="#a78bfa" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="14 8">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="4" fill="#38bdf8" filter="url(#glow)">
+        <animateMotion dur="8.5s" repeatCount="indefinite" path="M 0,-112 A 112,112 0 1,1 -0.1,-112 Z"/>
+      </circle>
+      <circle r="3.4" fill="#34d399" filter="url(#glow)">
+        <animateMotion dur="6.2s" repeatCount="indefinite" path="M 92,0 A 92,92 0 1,0 91.9,0.1 Z"/>
+      </circle>
+    </g>
+    <circle cx="1008" cy="158" r="81" fill="#0b1328" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2.2"/>
+    <image href="data:image/jpeg;base64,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" x="930" y="80" width="156" height="156" clip-path="url(#avatarClip)" preserveAspectRatio="xMidYMid slice"/>
+    <!-- Live Availability Dot -->
+    <circle cx="1064" cy="214" r="11" fill="#050914"/>
+    <circle class="p1" cx="1064" cy="214" r="7" fill="#34d399" filter="url(#glow)"/>
 
-    <rect x="428" y="0" width="132" height="30" rx="8" fill="#161b22" stroke="#30363d"/>
-    <text x="442" y="19.5" fill="#e6edf3">K8s · Docker</text>
+    <!-- Eyebrow Pill -->
+    <rect x="68" y="62" width="406" height="27" rx="13.5" fill="#0e1b35" stroke="#2563eb" stroke-opacity="0.6"/>
+    <circle class="p1" cx="84" cy="75.5" r="3.8" fill="#34d399" filter="url(#glow)"/>
+    <text class="mono" x="97" y="79.5" font-size="11" font-weight="600" fill="#93c5fd" letter-spacing="0.6">FULL-STACK &amp; SYSTEMS · PROCODY STUDIOS · INDIA</text>
+
+    <!-- Bold Name + Blinking Terminal Cursor -->
+    <text class="sans" x="66" y="152" font-size="68" font-weight="800" fill="url(#nameGrad)" letter-spacing="-1.8">Nk Alam</text>
+    <rect class="cursor" x="352" y="106" width="5" height="48" rx="2.5" fill="#38bdf8" filter="url(#glow)"/>
+
+    <!-- Crisp Bio Lines -->
+    <text class="sans" x="68" y="191" font-size="20" font-weight="500" fill="#e2e8f0">Shipping fast, open-source tools across systems, web &amp; mobile.</text>
+    <text class="sans" x="68" y="219" font-size="14.5" fill="#94a3b8">Creator of kTool (Rust + iced) &amp; Inputy (npm) · Focused on UX, performance &amp; reliability.</text>
+
+    <!-- Animated Role Pills Row (nested <g> so CSS transform never overrides translate) -->
+    <g transform="translate(68, 260)">
+      <!-- Pill 1: Spinning Gear (Rust / Systems) -->
+      <rect class="chip" x="0" y="0" width="188" height="42" rx="11"/>
+      <g transform="translate(18, 12)">
+        <g class="gearSpin" fill="none" stroke="#dea584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="9" r="3.2"/>
+          <path d="M9 1.5v2.2M9 14.3v2.2M1.5 9h2.2M14.3 9h2.2M3.7 3.7l1.6 1.6M12.7 12.7l1.6 1.6M14.3 3.7l-1.6 1.6M5.3 12.7l-1.6 1.6"/>
+        </g>
+      </g>
+      <text class="sans" x="48" y="26" font-size="13.2" font-weight="600" fill="#e2e8f0">Rust · Systems</text>
+
+      <!-- Pill 2: Orbiting Atom (TypeScript / React) -->
+      <rect class="chip" x="202" y="0" width="212" height="42" rx="11"/>
+      <g transform="translate(220, 12)">
+        <g class="atomSpin" fill="none" stroke="#60a5fa" stroke-width="1.6">
+          <ellipse cx="9" cy="9" rx="8.5" ry="3.6"/>
+          <ellipse cx="9" cy="9" rx="8.5" ry="3.6" transform="rotate(60 9 9)"/>
+          <ellipse cx="9" cy="9" rx="8.5" ry="3.6" transform="rotate(120 9 9)"/>
+          <circle cx="9" cy="9" r="1.6" fill="#38bdf8" stroke="none"/>
+        </g>
+      </g>
+      <text class="sans" x="250" y="26" font-size="13.2" font-weight="600" fill="#e2e8f0">TypeScript · Next.js</text>
+
+      <!-- Pill 3: Floating Mobile (Kotlin / Flutter) -->
+      <rect class="chip" x="428" y="0" width="194" height="42" rx="11"/>
+      <g transform="translate(446, 11)">
+        <g class="floatIc" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="1" width="11" height="18" rx="2.5"/><line x1="7.5" y1="15.5" x2="9.5" y2="15.5"/>
+        </g>
+      </g>
+      <text class="sans" x="475" y="26" font-size="13.2" font-weight="600" fill="#e2e8f0">Kotlin · Flutter</text>
+
+      <!-- Pill 4: Pulsing Cloud (Docker / K8s / AWS) -->
+      <rect class="chip" x="636" y="0" width="206" height="42" rx="11"/>
+      <g transform="translate(653, 12)">
+        <g class="p1" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 14H5.2a3.7 3.7 0 0 1-.5-7.4A5.2 5.2 0 0 1 14.8 8a3 3 0 0 1-.3 6z"/>
+        </g>
+      </g>
+      <text class="sans" x="683" y="26" font-size="13.2" font-weight="600" fill="#e2e8f0">Docker · K8s · AWS</text>
+    </g>
   </g>
-
-  <!-- Right-side terminal card -->
-  <rect x="604" y="34" width="262" height="202" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
-  <circle cx="622" cy="52" r="4.5" fill="#ff5f56"/>
-  <circle cx="638" cy="52" r="4.5" fill="#ffbd2e"/>
-  <circle cx="654" cy="52" r="4.5" fill="#27c93f"/>
-  <text x="794" y="56" fill="#7d8590" font-family="ui-monospace, monospace" font-size="11">profile.ts</text>
-  <line x1="604" y1="68" x2="866" y2="68" stroke="#21262d" stroke-width="1"/>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
-    <text x="620" y="92" fill="#ff7b72">const</text>
-    <text x="662" y="92" fill="#79c0ff">nk</text>
-    <text x="684" y="92" fill="#e6edf3">= {</text>
-    <text x="632" y="116" fill="#7ee787">handle:</text>
-    <text x="690" y="116" fill="#a5d6ff">"@nk-alam"</text>
-    <text x="632" y="140" fill="#7ee787">role:</text>
-    <text x="676" y="140" fill="#a5d6ff">"Full-Stack"</text>
-    <text x="632" y="164" fill="#7ee787">focus:</text>
-    <text x="684" y="164" fill="#a5d6ff">"Web · Mobile"</text>
-    <text x="632" y="188" fill="#7ee787">status:</text>
-    <text x="690" y="188" fill="#d2a8ff">"Shipping"</text>
-    <text x="620" y="212" fill="#e6edf3">};</text>
-  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="348.5" rx="21.5" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
 </svg>

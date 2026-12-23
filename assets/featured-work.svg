@@ -1,47 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-label="Featured Production Repositories for nk-alam">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" width="1200" height="336" role="img" aria-label="Featured Open-Source Projects for nk-alam">
+  <defs>
+    <linearGradient id="fwBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="100%" stop-color="#0c1426"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes topSweep { 0%, 25%, 100% { opacity: 0.25; } 10% { opacity: 1; } }
+      @keyframes softPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      @keyframes softBounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2.5px); } }
+      @keyframes slowWobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+      .topLit { animation: topSweep 4.8s ease-in-out infinite; }
+      .iconBlink { animation: softPulse 1.6s ease-in-out infinite; }
+      .iconPulse { animation: softPulse 2.6s ease-in-out infinite; }
+      .iconBounce { animation: softBounce 1.8s ease-in-out infinite; }
+      .iconSpin { transform-origin: 12px 12px; animation: slowWobble 3.6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="336" rx="18" fill="url(#fwBg)" stroke="#1e293b" stroke-width="1.2"/>
+  <text class="mono" x="34" y="34" fill="#38bdf8" font-size="11" font-weight="600" letter-spacing="1.4">FEATURED OPEN-SOURCE WORK</text>
+  <text class="sans" x="34" y="57" fill="#f8fafc" font-size="19" font-weight="700">Selected Systems, Web &amp; Mobile Projects</text>
   
-  <g transform="translate(0, 0)">
-    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">Inputy</text>
-    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">npm package</text>
-    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Lightweight, accessible React input</text>
-    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">component with built-in formatters &amp; strict TS types.</text>
-    <circle cx="26" cy="110" r="5" fill="#3178c6"/>
-    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">TypeScript</text>
-    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ 0   ⑂ 0</text>
+  <g transform="translate(34, 76)">
+    <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
+    <rect class="topLit" style="animation-delay:0.00s" x="22" y="0" width="512" height="2.8" rx="1.4" fill="#38bdf8"/>
+    <rect x="18" y="22" width="44" height="44" rx="11" fill="#0b1324" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <g transform="translate(28, 32)">
+      <g class="iconSpin" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+        <path d="M3 7l9 5 9-5M12 12v10"/>
+      </g>
+    </g>
+    <text class="sans" x="78" y="39" fill="#f8fafc" font-size="18" font-weight="700">ktool</text>
+    <rect x="412" y="22" width="126" height="24" rx="12" fill="#0b1324" stroke="#38bdf8" stroke-opacity="0.48"/>
+    <text class="mono" x="475" y="38" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="600">Rust · v2.0.1</text>
+    <text class="sans" x="78" y="61" fill="#94a3b8" font-size="12.8">Open-source cross-platform iOS IPA installer,</text>
+    <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">signer &amp; dynamic Apps Store with CLI.</text>
+    <circle cx="84" cy="95" r="4.5" fill="#dea584"/>
+    <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">Rust</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 0   ⑂ 0</text>
   </g>
-  <g transform="translate(428, 0)">
-    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">waste</text>
-    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Full-Stack Suite</text>
-    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Smart waste management platform with</text>
-    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Next.js dashboard, REST API &amp; docs portal.</text>
-    <circle cx="26" cy="110" r="5" fill="#3178c6"/>
-    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">TypeScript</text>
-    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ 0   ⑂ 0</text>
+  <g transform="translate(610, 76)">
+    <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
+    <rect class="topLit" style="animation-delay:0.90s" x="22" y="0" width="512" height="2.8" rx="1.4" fill="#818cf8"/>
+    <rect x="18" y="22" width="44" height="44" rx="11" fill="#0b1324" stroke="#818cf8" stroke-opacity="0.45"/>
+    <g transform="translate(28, 32)">
+      <g stroke="#818cf8" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="8 7 3 12 8 17"/>
+        <polyline points="16 7 21 12 16 17"/>
+        <line class="iconBlink" x1="14" y1="5" x2="10" y2="19"/>
+      </g>
+    </g>
+    <text class="sans" x="78" y="39" fill="#f8fafc" font-size="18" font-weight="700">Inputy</text>
+    <rect x="412" y="22" width="126" height="24" rx="12" fill="#0b1324" stroke="#818cf8" stroke-opacity="0.48"/>
+    <text class="mono" x="475" y="38" text-anchor="middle" fill="#818cf8" font-size="10.5" font-weight="600">TypeScript · npm</text>
+    <text class="sans" x="78" y="61" fill="#94a3b8" font-size="12.8">Lightweight, accessible React input component</text>
+    <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">with built-in formatters &amp; strict types.</text>
+    <circle cx="84" cy="95" r="4.5" fill="#3178c6"/>
+    <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">TypeScript</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 0   ⑂ 0</text>
   </g>
-  <g transform="translate(0, 150)">
-    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">advanced-portfolio</text>
-    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Live on Vercel</text>
-    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Modern interactive engineering portfolio</text>
-    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">built for Core Web Vitals &amp; responsive UX.</text>
-    <circle cx="26" cy="110" r="5" fill="#3178c6"/>
-    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">TypeScript</text>
-    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ 0   ⑂ 0</text>
+  <g transform="translate(34, 200)">
+    <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
+    <rect class="topLit" style="animation-delay:1.80s" x="22" y="0" width="512" height="2.8" rx="1.4" fill="#a78bfa"/>
+    <rect x="18" y="22" width="44" height="44" rx="11" fill="#0b1324" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <g transform="translate(28, 32)">
+      <g stroke="#a78bfa" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g class="iconBounce"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/></g>
+        <path d="M4 19h16"/>
+      </g>
+    </g>
+    <text class="sans" x="78" y="39" fill="#f8fafc" font-size="18" font-weight="700">Installer</text>
+    <rect x="412" y="22" width="126" height="24" rx="12" fill="#0b1324" stroke="#a78bfa" stroke-opacity="0.48"/>
+    <text class="mono" x="475" y="38" text-anchor="middle" fill="#a78bfa" font-size="10.5" font-weight="600">Kotlin · Android</text>
+    <text class="sans" x="78" y="61" fill="#94a3b8" font-size="12.8">Native Android package installer utility</text>
+    <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">engineered for fast on-device workflows.</text>
+    <circle cx="84" cy="95" r="4.5" fill="#a78bfa"/>
+    <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">Kotlin</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 0   ⑂ 0</text>
   </g>
-  <g transform="translate(428, 150)">
-    <rect width="412" height="134" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
-    <text x="20" y="34" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700">nanimade-complete-suite</text>
-    <rect x="282" y="17" width="112" height="24" rx="12" fill="#161b22" stroke="#30363d"/>
-    <text x="338" y="33" text-anchor="middle" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">E-Commerce</text>
-    <text x="20" y="64" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Custom WooCommerce &amp; Elementor addon suite</text>
-    <text x="20" y="83" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">with mobile navigation architecture.</text>
-    <circle cx="26" cy="110" r="5" fill="#4F5D95"/>
-    <text x="38" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">PHP</text>
-    <text x="142" y="114" fill="#7d8590" font-family="ui-monospace, monospace" font-size="12">★ 0   ⑂ 0</text>
+  <g transform="translate(610, 200)">
+    <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
+    <rect class="topLit" style="animation-delay:2.70s" x="22" y="0" width="512" height="2.8" rx="1.4" fill="#34d399"/>
+    <rect x="18" y="22" width="44" height="44" rx="11" fill="#0b1324" stroke="#34d399" stroke-opacity="0.45"/>
+    <g transform="translate(28, 32)">
+      <g stroke="#34d399" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse class="iconPulse" cx="12" cy="12" rx="4" ry="9"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+    </g>
+    </g>
+    <text class="sans" x="78" y="39" fill="#f8fafc" font-size="18" font-weight="700">waste</text>
+    <rect x="412" y="22" width="126" height="24" rx="12" fill="#0b1324" stroke="#34d399" stroke-opacity="0.48"/>
+    <text class="mono" x="475" y="38" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="600">Full-Stack</text>
+    <text class="sans" x="78" y="61" fill="#94a3b8" font-size="12.8">Smart waste management platform with Next.js</text>
+    <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">dashboard, REST API &amp; documentation.</text>
+    <circle cx="84" cy="95" r="4.5" fill="#3178c6"/>
+    <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">TypeScript</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 0   ⑂ 0</text>
   </g>
 </svg>

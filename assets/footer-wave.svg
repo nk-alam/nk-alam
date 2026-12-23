@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="Nk Alam Footer Banner">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#0b1328"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.28"/>
+    </linearGradient>
+    <clipPath id="fClip"><rect width="1200" height="110" rx="18"/></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="110" fill="url(#fBg)"/>
+    <path fill="url(#w1)">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite" values="
+        M0,62 C260,26 420,92 680,52 C900,18 1060,84 1200,56 L1200,110 L0,110 Z;
+        M0,48 C280,88 460,20 720,66 C940,94 1080,28 1200,48 L1200,110 L0,110 Z;
+        M0,62 C260,26 420,92 680,52 C900,18 1060,84 1200,56 L1200,110 L0,110 Z"/>
+    </path>
+    <path fill="url(#w2)">
+      <animate attributeName="d" dur="7s" repeatCount="indefinite" values="
+        M0,74 C220,96 480,34 740,72 C960,102 1090,46 1200,68 L1200,110 L0,110 Z;
+        M0,60 C240,34 490,94 760,54 C970,24 1110,82 1200,60 L1200,110 L0,110 Z;
+        M0,74 C220,96 480,34 740,72 C960,102 1090,46 1200,68 L1200,110 L0,110 Z"/>
+    </path>
+    <text class="mono" x="600" y="42" text-anchor="middle" font-size="12.5" font-weight="600" fill="#cbd5e1" letter-spacing="0.6">Thanks for stopping by · Let's build something fast &amp; useful together</text>
+  </g>
+  <rect x="0.6" y="0.6" width="1198.8" height="108.8" rx="17.4" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+</svg>
