@@ -40,7 +40,7 @@
     <text class="sans" x="78" y="79" fill="#94a3b8" font-size="12.8">signer &amp; dynamic Apps Store with CLI.</text>
     <circle cx="84" cy="95" r="4.5" fill="#dea584"/>
     <text class="sans" x="95" y="99" fill="#cbd5e1" font-size="11.5" font-weight="600">Rust</text>
-    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 2   ⑂ 0</text>
+    <text class="mono" x="198" y="99" fill="#64748b" font-size="11.5">★ 3   ⑂ 0</text>
   </g>
   <g transform="translate(610, 76)">
     <rect width="556" height="108" rx="14" fill="#0f182c" stroke="#1e293b" stroke-width="1.2"/>
